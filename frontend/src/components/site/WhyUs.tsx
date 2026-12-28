@@ -34,7 +34,7 @@ export function WhyUs() {
             >
               <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-primary/10 blur-3xl group-hover:bg-primary/30 transition" />
               <div className="relative">
-                <div className="h-12 w-12 rounded-2xl bg-[var(--gradient-neon)] grid place-items-center text-primary-foreground glow-pink group-hover:animate-pulse-glow">
+                <div className="h-12 w-12 rounded-2xl bg-[image:var(--gradient-button)] grid place-items-center text-primary-foreground glow-pink group-hover:animate-pulse-glow">
                   <it.icon className="h-5 w-5" />
                 </div>
                 <h3 className="font-display text-xl font-bold mt-5">{it.t}</h3>

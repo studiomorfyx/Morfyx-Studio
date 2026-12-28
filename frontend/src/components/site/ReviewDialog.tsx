@@ -140,7 +140,7 @@ export function ReviewDialog({
                 <button
                     type="submit"
                     disabled={saving}
-                    className="mt-4 w-full rounded-full bg-[var(--gradient-neon)] px-6 py-3 font-semibold text-primary-foreground glow-pink transition disabled:opacity-50"
+                    className="mt-4 w-full rounded-full bg-[image:var(--gradient-button)] px-6 py-3 font-semibold text-primary-foreground glow-pink transition disabled:opacity-50"
                 >
                     {saving ? "Saving..." : existing ? "Update review" : "Submit review"}
                 </button>

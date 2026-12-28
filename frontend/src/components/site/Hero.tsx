@@ -53,7 +53,7 @@ export function Hero() {
           >
             <a
               href="#collections"
-              className="group relative inline-flex items-center gap-2 rounded-full bg-[var(--gradient-neon)] px-7 py-3.5 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
+              className="group relative inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-button)] px-7 py-3.5 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
             >
               Shop Collection
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition" />
@@ -93,7 +93,7 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.2 }}
           className="relative"
         >
-          <div className="absolute -inset-10 bg-[var(--gradient-neon)] opacity-30 blur-3xl rounded-full animate-pulse-glow" />
+          <div className="absolute -inset-10 bg-[image:var(--gradient-button)] opacity-30 blur-3xl rounded-full animate-pulse-glow" />
           <div className="relative glass rounded-3xl overflow-hidden neon-border">
             <div
               className="absolute inset-0 opacity-60 mix-blend-screen"

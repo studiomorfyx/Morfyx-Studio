@@ -223,7 +223,7 @@ export function ProductsSection({
                                                     type="button"
                                                     aria-label={`Go to image ${index + 1}`}
                                                     onClick={() => setActiveImageIndex(index)}
-                                                    className={`h-2 rounded-full transition-all ${index === activeImageIndex ? "w-8 bg-[var(--gradient-neon)]" : "w-2 bg-white/40"}`}
+                                                    className={`h-2 rounded-full transition-all ${index === activeImageIndex ? "w-8 bg-[image:var(--gradient-button)]" : "w-2 bg-white/40"}`}
                                                 />
                                             ))}
                                         </div>
@@ -263,7 +263,7 @@ export function ProductsSection({
                                         type="button"
                                         onClick={() => handleAddToCart(activeProduct)}
                                         disabled={activeProduct.stock !== undefined && activeProduct.stock <= 0}
-                                        className="w-full sm:w-auto rounded-full bg-[var(--gradient-neon)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                                        className="w-full sm:w-auto rounded-full bg-[image:var(--gradient-button)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                                     >
                                         Add to Cart
                                     </button>
@@ -361,7 +361,7 @@ function ProductCard({
                         }}
                         disabled={product.stock !== undefined && product.stock <= 0}
                         aria-label="Add to cart"
-                        className="h-10 w-10 rounded-xl bg-[var(--gradient-neon)] grid place-items-center text-primary-foreground hover:glow-pink transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none"
+                        className="h-10 w-10 rounded-xl bg-[image:var(--gradient-button)] grid place-items-center text-primary-foreground hover:glow-pink transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none"
                     >
                         <ShoppingBag className="h-4 w-4" />
                     </button>

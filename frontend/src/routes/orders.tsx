@@ -295,7 +295,7 @@ function OrdersPage() {
               <div className="text-sm text-muted-foreground mt-2">Start shopping to see your orders here</div>
               <Link
                 to="/shop"
-                className="inline-flex items-center justify-center mt-6 rounded-full bg-[var(--gradient-neon)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
+                className="inline-flex items-center justify-center mt-6 rounded-full bg-[image:var(--gradient-button)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
               >
                 Browse Products
               </Link>

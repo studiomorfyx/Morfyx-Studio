@@ -80,6 +80,8 @@
                    radial-gradient(ellipse at 80% 70%, oklch(0.62 0.24 25 / 0.35), transparent 60%),
                    radial-gradient(ellipse at 50% 100%, oklch(0.4 0.18 25 / 0.3), transparent 60%);
   --gradient-neon: linear-gradient(135deg, oklch(0.7 0.25 25), oklch(0.5 0.22 25));
+  /* Darker than --gradient-neon so white button text stays readable. */
+  --gradient-button: linear-gradient(135deg, oklch(0.57 0.23 25), oklch(0.44 0.18 25));
   --gradient-card: linear-gradient(160deg, oklch(0.2 0.03 20 / 0.7), oklch(0.14 0.02 20 / 0.4));
 
   --shadow-neon-pink: 0 0 30px oklch(0.62 0.24 25 / 0.55), 0 0 60px oklch(0.62 0.24 25 / 0.3);

@@ -72,7 +72,7 @@ export function ImportedCollection() {
                     <button
                       onClick={handleAddToCart}
                       disabled={topProduct.stock !== undefined && topProduct.stock <= 0}
-                      className="rounded-full bg-[var(--gradient-neon)] px-5 py-2.5 text-sm font-semibold text-primary-foreground glow-pink hover:scale-105 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                      className="rounded-full bg-[image:var(--gradient-button)] px-5 py-2.5 text-sm font-semibold text-primary-foreground glow-pink hover:scale-105 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                     >
                       Add to Cart
                     </button>
@@ -90,7 +90,7 @@ export function ImportedCollection() {
                 transition={{ delay: i * 0.1 }}
                 className="glass rounded-2xl p-6 hover:glow-pink transition flex gap-4 items-start"
               >
-                <div className="h-12 w-12 shrink-0 rounded-xl bg-[var(--gradient-neon)] grid place-items-center text-primary-foreground glow-pink">
+                <div className="h-12 w-12 shrink-0 rounded-xl bg-[image:var(--gradient-button)] grid place-items-center text-primary-foreground glow-pink">
                   <f.icon className="h-5 w-5" />
                 </div>
                 <div>

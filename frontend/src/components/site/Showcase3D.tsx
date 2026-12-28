@@ -92,7 +92,7 @@ export function Showcase3D() {
                   <div className="text-xs text-muted-foreground">Made to order</div>
                   <div className="font-display text-3xl font-bold text-gradient-neon">Premium craft</div>
                 </div>
-                <button className="rounded-full bg-[var(--gradient-neon)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition">
+                <button className="rounded-full bg-[image:var(--gradient-button)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition">
                   Explore Process
                 </button>
               </div>

@@ -70,7 +70,7 @@ export function Trending() {
                   </div>
                   <button
                     aria-label="Add to cart"
-                    className="h-10 w-10 rounded-xl bg-[var(--gradient-neon)] grid place-items-center text-primary-foreground hover:glow-pink transition active:scale-95"
+                    className="h-10 w-10 rounded-xl bg-[image:var(--gradient-button)] grid place-items-center text-primary-foreground hover:glow-pink transition active:scale-95"
                   >
                     <ShoppingBag className="h-4 w-4" />
                   </button>

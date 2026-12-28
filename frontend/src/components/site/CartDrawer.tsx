@@ -108,7 +108,7 @@ export function CartDrawer({ trigger }: { trigger: React.ReactNode }) {
                         <button
                             type="button"
                             onClick={handleCheckout}
-                            className="rounded-full bg-[var(--gradient-neon)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
+                            className="rounded-full bg-[image:var(--gradient-button)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
                         >
                             {isAuthenticated ? "Proceed to Payment" : "Log In to Checkout"}
                         </button>
@@ -154,7 +154,7 @@ export function CartDrawer({ trigger }: { trigger: React.ReactNode }) {
                             <Link
                                 to="/login"
                                 onClick={() => setAuthPromptOpen(false)}
-                                className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--gradient-neon)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
+                                className="inline-flex items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-button)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
                             >
                                 <LogIn className="h-4 w-4" /> Log In
                             </Link>

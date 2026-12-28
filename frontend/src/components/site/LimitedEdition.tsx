@@ -44,7 +44,7 @@ export function LimitedEdition() {
               <div className="relative aspect-[4/5] overflow-hidden">
                 <img src={d.img} alt={d.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--gradient-neon)] text-primary-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 glow-pink">
+                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[image:var(--gradient-button)] text-primary-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 glow-pink">
                   <Crown className="h-3 w-3" /> Limited
                 </span>
                 <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 glass rounded-full px-3 py-1.5 text-[10px] uppercase tracking-wider">
@@ -59,7 +59,7 @@ export function LimitedEdition() {
                   <button
                     type="button"
                     onClick={() => handleReserve(d)}
-                    className="rounded-full bg-[var(--gradient-neon)] px-5 py-2.5 text-sm font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
+                    className="rounded-full bg-[image:var(--gradient-button)] px-5 py-2.5 text-sm font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
                   >
                     Reserve
                   </button>

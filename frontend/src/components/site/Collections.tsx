@@ -234,7 +234,7 @@ export function Collections({
                 <p className="text-sm text-muted-foreground mt-3 max-w-md mx-auto">
                   Any character, any pose. We sculpt, print, and hand-paint your dream figure.
                 </p>
-                <span className="inline-flex items-center gap-2 mt-5 rounded-full bg-[var(--gradient-neon)] px-5 py-2.5 text-sm font-semibold text-primary-foreground glow-pink group-hover:scale-105 transition">
+                <span className="inline-flex items-center gap-2 mt-5 rounded-full bg-[image:var(--gradient-button)] px-5 py-2.5 text-sm font-semibold text-primary-foreground glow-pink group-hover:scale-105 transition">
                   Request Custom Figure <ArrowUpRight className="h-4 w-4" />
                 </span>
               </div>

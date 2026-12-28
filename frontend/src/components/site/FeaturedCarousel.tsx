@@ -69,7 +69,7 @@ export function FeaturedCarousel() {
                         toast.success(`${s.name} added to cart.`, { duration: 1400 });
                       }
                     }}
-                    className="rounded-full bg-[var(--gradient-neon)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
+                    className="rounded-full bg-[image:var(--gradient-button)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
                   >
                     Add to Cart
                   </button>
@@ -88,7 +88,7 @@ export function FeaturedCarousel() {
           <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-10">
             {slides.map((_, j) => (
               <button key={j} onClick={() => setI(j)} aria-label={`Slide ${j + 1}`}
-                className={`h-1.5 rounded-full transition-all ${j === i ? "w-8 bg-[var(--gradient-neon)]" : "w-1.5 bg-foreground/30"}`} />
+                className={`h-1.5 rounded-full transition-all ${j === i ? "w-8 bg-[image:var(--gradient-button)]" : "w-1.5 bg-foreground/30"}`} />
             ))}
           </div>
         </div>

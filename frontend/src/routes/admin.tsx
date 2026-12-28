@@ -47,7 +47,7 @@ function AdminPage() {
           {tiles.map((t) => (
             <Link key={t.t} to={t.to} className="group glass rounded-3xl p-8 hover:glow-pink transition flex items-center justify-between gap-6">
               <div className="flex gap-5 items-center">
-                <div className="h-14 w-14 rounded-2xl bg-[var(--gradient-neon)] grid place-items-center text-primary-foreground glow-pink">
+                <div className="h-14 w-14 rounded-2xl bg-[image:var(--gradient-button)] grid place-items-center text-primary-foreground glow-pink">
                   <t.icon className="h-6 w-6" />
                 </div>
                 <div>

@@ -90,7 +90,7 @@ function ContactPage() {
                 }
                 setFormError("");
               }}
-              className="self-start inline-flex items-center gap-2 rounded-full bg-[var(--gradient-neon)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
+              className="self-start inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-button)] px-6 py-3 font-semibold text-primary-foreground glow-pink hover:scale-105 transition"
             >
               Send Message
             </a>
@@ -109,7 +109,7 @@ function ContactPage() {
                 rel={c.href ? "noreferrer" : undefined}
                 className="glass rounded-2xl p-6 flex gap-4 items-start hover:glow-pink transition"
               >
-                <div className="h-12 w-12 shrink-0 rounded-xl bg-[var(--gradient-neon)] grid place-items-center text-primary-foreground glow-pink">
+                <div className="h-12 w-12 shrink-0 rounded-xl bg-[image:var(--gradient-button)] grid place-items-center text-primary-foreground glow-pink">
                   <c.icon className="h-5 w-5" />
                 </div>
                 <div>

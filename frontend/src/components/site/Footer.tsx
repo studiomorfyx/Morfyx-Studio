@@ -16,7 +16,7 @@ const cols = [
 export function Footer() {
   return (
     <footer className="relative pt-20 pb-10 mt-10 border-t border-border/50">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 h-px w-2/3 bg-[var(--gradient-neon)] opacity-60" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 h-px w-2/3 bg-[image:var(--gradient-button)] opacity-60" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Newsletter */}
         <div className="glass rounded-3xl p-8 sm:p-12 neon-border grid lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
@@ -36,7 +36,7 @@ export function Footer() {
               placeholder="you@morfyxstudio.in"
               className="flex-1 bg-secondary/40 border border-border rounded-xl px-4 py-3.5 outline-none focus:border-accent"
             />
-            <button className="inline-flex items-center gap-2 rounded-xl bg-[var(--gradient-neon)] px-5 py-3.5 font-semibold text-primary-foreground glow-pink hover:scale-105 transition">
+            <button className="inline-flex items-center gap-2 rounded-xl bg-[image:var(--gradient-button)] px-5 py-3.5 font-semibold text-primary-foreground glow-pink hover:scale-105 transition">
               <Send className="h-4 w-4" /> Join
             </button>
           </form>

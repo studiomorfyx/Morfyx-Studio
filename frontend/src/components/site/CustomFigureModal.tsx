@@ -72,7 +72,7 @@ function Modal({ onClose }: { onClose: () => void }) {
               className="bg-secondary/40 border border-border rounded-xl px-4 py-3 outline-none focus:border-accent resize-none"
             />
           </div>
-          <button type="submit" className="sm:col-span-2 mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--gradient-neon)] px-6 py-3.5 font-semibold text-primary-foreground glow-pink hover:scale-[1.02] transition">
+          <button type="submit" className="sm:col-span-2 mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[image:var(--gradient-button)] px-6 py-3.5 font-semibold text-primary-foreground glow-pink hover:scale-[1.02] transition">
             <Send className="h-4 w-4" /> Send Enquiry on WhatsApp
           </button>
         </form>

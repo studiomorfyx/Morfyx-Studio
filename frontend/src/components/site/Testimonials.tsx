@@ -39,7 +39,7 @@ export function Testimonials() {
                 ))}
               </div>
               <div className="mt-4 flex items-center gap-3 pt-4 border-t border-border/50">
-                <div className="h-10 w-10 rounded-full bg-[var(--gradient-neon)] grid place-items-center font-bold text-primary-foreground">
+                <div className="h-10 w-10 rounded-full bg-[image:var(--gradient-button)] grid place-items-center font-bold text-primary-foreground">
                   {r.name[0]}
                 </div>
                 <div>

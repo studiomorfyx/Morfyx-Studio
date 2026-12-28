@@ -7,7 +7,7 @@ export function ScrollProgress() {
       style={{ scaleX: scrollYProgress }}
       className="fixed top-0 left-0 right-0 h-[3px] origin-left z-[100]"
     >
-      <div className="h-full w-full bg-[var(--gradient-neon)] glow-pink" />
+      <div className="h-full w-full bg-[image:var(--gradient-button)] glow-pink" />
     </motion.div>
   );
 }

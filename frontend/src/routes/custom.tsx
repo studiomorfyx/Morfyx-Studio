@@ -36,7 +36,7 @@ function CustomPage() {
             {steps.map((s, i) => (
               <div key={s.t} className="glass rounded-2xl p-6 hover:glow-pink transition">
                 <div className="text-xs uppercase tracking-[0.3em] text-accent">Step 0{i + 1}</div>
-                <div className="h-12 w-12 rounded-xl bg-[var(--gradient-neon)] grid place-items-center text-primary-foreground glow-pink mt-4">
+                <div className="h-12 w-12 rounded-xl bg-[image:var(--gradient-button)] grid place-items-center text-primary-foreground glow-pink mt-4">
                   <s.icon className="h-5 w-5" />
                 </div>
                 <div className="font-display text-xl font-bold mt-4">{s.t}</div>
@@ -45,7 +45,7 @@ function CustomPage() {
             ))}
           </div>
           <div className="text-center mt-12">
-            <button onClick={open} className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-neon)] px-8 py-4 font-semibold text-primary-foreground glow-pink hover:scale-105 transition">
+            <button onClick={open} className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-button)] px-8 py-4 font-semibold text-primary-foreground glow-pink hover:scale-105 transition">
               <Wand2 className="h-4 w-4" /> Request Custom Figure
             </button>
           </div>

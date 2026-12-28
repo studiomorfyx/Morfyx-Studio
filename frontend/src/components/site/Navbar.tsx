@@ -352,7 +352,7 @@ function NavLinks({ pathname }: { pathname: string }) {
             className="relative group rounded-full px-3 py-2 text-sm font-medium text-foreground/80 hover:text-foreground transition"
           >
             {l.label}
-            <span className="absolute -bottom-0.5 left-3 right-3 h-px scale-x-0 bg-[var(--gradient-neon)] transition-transform duration-300 group-hover:scale-x-100" />
+            <span className="absolute -bottom-0.5 left-3 right-3 h-px scale-x-0 bg-[image:var(--gradient-button)] transition-transform duration-300 group-hover:scale-x-100" />
           </button>
         ) : (
           <Link
@@ -369,7 +369,7 @@ function NavLinks({ pathname }: { pathname: string }) {
               />
             )}
             {l.label}
-            <span className="absolute -bottom-0.5 left-3 right-3 h-px scale-x-0 bg-[var(--gradient-neon)] transition-transform duration-300 group-hover:scale-x-100" />
+            <span className="absolute -bottom-0.5 left-3 right-3 h-px scale-x-0 bg-[image:var(--gradient-button)] transition-transform duration-300 group-hover:scale-x-100" />
           </Link>
         )
       )}
@@ -400,7 +400,7 @@ function MobileLinks({
           >
             <span className="flex items-center justify-between">
               <span>{l.label}</span>
-              {pathname.startsWith("/custom") && <span className="h-2 w-2 rounded-full bg-[var(--gradient-neon)]" />}
+              {pathname.startsWith("/custom") && <span className="h-2 w-2 rounded-full bg-[image:var(--gradient-button)]" />}
             </span>
           </button>
         ) : (
@@ -411,7 +411,7 @@ function MobileLinks({
             className={`flex items-center justify-between px-3 py-2 rounded-lg transition ${isActivePath(pathname, l.to) ? "bg-secondary/80 text-foreground shadow-sm" : "hover:bg-secondary/60"}`}
           >
             <span>{l.label}</span>
-            {isActivePath(pathname, l.to) && <span className="h-2 w-2 rounded-full bg-[var(--gradient-neon)]" />}
+            {isActivePath(pathname, l.to) && <span className="h-2 w-2 rounded-full bg-[image:var(--gradient-button)]" />}
           </Link>
         )
       )}
