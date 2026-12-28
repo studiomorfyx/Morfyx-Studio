@@ -476,6 +476,13 @@ function CheckoutPage() {
                                         payFull ? `Pay ₹${paymentNowAmount.toFixed(2)} Now (Full)` : `Pay ₹${advanceAmount.toFixed(2)} Now (30%)`
                                     )}
                                 </button>
+                                <p className="text-center text-xs text-muted-foreground">
+                                    Read our{" "}
+                                    <a href="/returns" target="_blank" className="underline hover:text-foreground">
+                                        returns and cancellation policy
+                                    </a>
+                                    .
+                                </p>
                             </form>
                         </div>
 

@@ -1,6 +1,9 @@
 import { Instagram, MessageCircle, Youtube, Send } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { Link } from "@tanstack/react-router";
 import { BrandLogo } from "./BrandLogo";
+
+const pageLinks: Record<string, "/returns"> = { Returns: "/returns" };
 
 const cols = [
   { t: "Shop", links: ["New Arrivals", "Bestsellers", "Limited Editions", "Imported Collection"] },
@@ -9,7 +12,6 @@ const cols = [
   { t: "Collectors", links: ["Custom Figures", "Membership", "Authenticity"] },
 ];
 
-const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || "9696881479";
 
 export function Footer() {
   return (
@@ -55,7 +57,7 @@ export function Footer() {
               <a href="https://www.instagram.com/morfyxstudio?igsh=MWVmdmc2ZGtlYWV1MQ==" target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg glass grid place-items-center hover:glow-cyan transition">
                 <Instagram className="h-4 w-4" />
               </a>
-              <a href={buildWhatsAppUrl(whatsappNumber)} target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg glass grid place-items-center hover:glow-cyan transition">
+              <a href={buildWhatsAppUrl("Hi Morfyx Studio!")} target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg glass grid place-items-center hover:glow-cyan transition">
                 <MessageCircle className="h-4 w-4" />
               </a>
               <a href="#" className="h-9 w-9 rounded-lg glass grid place-items-center hover:glow-cyan transition">
@@ -69,7 +71,11 @@ export function Footer() {
               <ul className="space-y-2 text-sm">
                 {c.links.map((l) => (
                   <li key={l}>
-                    <a href="#" className="text-muted-foreground hover:text-foreground transition">{l}</a>
+                    {pageLinks[l] ? (
+                      <Link to={pageLinks[l]} className="text-muted-foreground hover:text-foreground transition">{l}</Link>
+                    ) : (
+                      <a href="#" className="text-muted-foreground hover:text-foreground transition">{l}</a>
+                    )}
                   </li>
                 ))}
               </ul>
