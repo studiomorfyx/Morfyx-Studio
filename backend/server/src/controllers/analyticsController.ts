@@ -2,12 +2,17 @@ import { Request, Response } from "express";
 import { asyncHandler } from "../utils/asyncHandler";
 import { sendSuccess } from "../utils/response";
 import {
+  getDashboard,
   getInventoryAnalytics,
   getOrderAnalytics,
   getProductAnalytics,
   getRevenueAnalytics,
   getUserAnalytics
 } from "../services/analyticsService";
+
+export const dashboard = asyncHandler(async (_req: Request, res: Response) => {
+  sendSuccess(res, await getDashboard());
+});
 
 export const revenue = asyncHandler(async (_req: Request, res: Response) => {
   const data = await getRevenueAnalytics();

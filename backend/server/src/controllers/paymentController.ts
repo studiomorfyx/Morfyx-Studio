@@ -11,7 +11,7 @@ import { Order, OrderDocument } from "../models/Order";
 import { updateStockAfterPayment } from "../services/orderService";
 
 export const createOrder = asyncHandler(async (req: Request, res: Response) => {
-  const { orderId, paymentType, amount } = req.body; // paymentType: 'advance' | 'full', amount: optional paise from client
+  const { orderId, paymentType } = req.body; // paymentType: 'advance' | 'full'
   const userId = req.user?.id;
 
   if (!userId) {
@@ -34,15 +34,10 @@ export const createOrder = asyncHandler(async (req: Request, res: Response) => {
   // Determine whether this order is for advance (default) or full payment
   const isFull = paymentType === "full";
 
-  // If frontend provided an explicit amount (in paise), trust that; otherwise calculate server-side
-  let amountPaise: number;
-  if (typeof amount === "number" && amount > 0) {
-    amountPaise = Math.round(amount);
-  } else {
-    amountPaise = isFull
-      ? Math.round(order.totalAmount * 100)
-      : Math.round(order.totalAmount * env.advancePaymentPercent);
-  }
+  // Always charge the server's own total, so verification can never disagree with it.
+  const amountPaise = isFull
+    ? Math.round(order.totalAmount * 100)
+    : Math.round(order.totalAmount * env.advancePaymentPercent);
 
   if (amountPaise <= 0) {
     throw new ApiError(400, "Invalid order amount");

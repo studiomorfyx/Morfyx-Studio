@@ -39,7 +39,11 @@ export const createOrder = async (payload: any) => {
       throw new ApiError(400, `Insufficient stock for product: ${product.name}`);
     }
 
-    const unitPrice = Number(product.discountPrice ?? product.price);
+    // price is what the customer pays; discountPrice only holds the struck-through MRP.
+    const unitPrice = Number(product.price);
+    if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
+      throw new ApiError(400, `Invalid price for product: ${product.name}`);
+    }
     return {
       product: product._id,
       name: product.name,
