@@ -1,7 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-    BarChart3,
     CalendarClock,
     ClipboardList,
     Cog,
@@ -27,7 +26,6 @@ const navItems = [
     { label: "Customers", to: "/customers", icon: Users },
     { label: "Collections", to: "/collections", icon: LayoutGrid },
     { label: "Offers & Banners", to: "/offers", icon: Megaphone },
-    { label: "Analytics", to: "/analytics", icon: BarChart3 },
     { label: "Reviews", to: "/reviews", icon: Star },
     { label: "Settings", to: "/settings", icon: Cog },
     { label: "Admin Profile", to: "/profile", icon: UserCircle },

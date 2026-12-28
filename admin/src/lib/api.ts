@@ -305,8 +305,8 @@ class AdminApiClient {
     }
 
     // Analytics
-    async getAnalytics() {
-        return this.request<any>("/analytics");
+    async getDashboard() {
+        return this.request<any>("/analytics/dashboard");
     }
 
     async getSalesTrend(period: "week" | "month" | "year" = "month") {

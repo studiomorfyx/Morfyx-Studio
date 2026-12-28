@@ -8,7 +8,6 @@ import { OrdersPage } from "./pages/Orders";
 import { CustomersPage } from "./pages/Customers";
 import { InventoryPage } from "./pages/Inventory";
 import { OffersPage } from "./pages/Offers";
-import { AnalyticsPage } from "./pages/Analytics";
 import { ReviewsPage } from "./pages/Reviews";
 import { SettingsPage } from "./pages/Settings";
 import { ProfilePage } from "./pages/Profile";
@@ -38,7 +37,6 @@ export const router = createBrowserRouter([
             { path: "collections", element: <InventoryPage /> },
             { path: "inventory", element: <InventoryPage /> },
             { path: "offers", element: <OffersPage /> },
-            { path: "analytics", element: <AnalyticsPage /> },
             { path: "reviews", element: <ReviewsPage /> },
             { path: "settings", element: <SettingsPage /> },
             { path: "profile", element: <ProfilePage /> },
