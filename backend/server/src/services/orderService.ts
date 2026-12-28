@@ -1,4 +1,4 @@
-import { Order } from "../models/Order";
+import { Order, OrderDocument } from "../models/Order";
 import { Product } from "../models/Product";
 import { ApiError } from "../utils/apiError";
 import { parsePagination } from "../utils/pagination";
@@ -133,6 +133,15 @@ export const getAllOrders = async () => {
   }));
 };
 
+// The admin panel only edits the shipment, so the order status follows it.
+const ORDER_STATUS_BY_SHIPMENT: Record<string, OrderDocument["orderStatus"]> = {
+  not_created: "processing",
+  pending: "processing",
+  picked: "shipped",
+  shipped: "shipped",
+  delivered: "delivered"
+};
+
 export const updateOrderStatus = async (
   id: string,
   status?: string,
@@ -163,6 +172,10 @@ export const updateOrderStatus = async (
 
   if (shipmentStatus !== undefined) {
     update.shipmentStatus = shipmentStatus;
+    const nextStatus = ORDER_STATUS_BY_SHIPMENT[shipmentStatus];
+    if (nextStatus && order.orderStatus !== "cancelled" && status !== "cancelled") {
+      update.orderStatus = nextStatus;
+    }
   }
 
   if (deliveryDays !== undefined) {

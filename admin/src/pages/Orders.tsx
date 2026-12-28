@@ -213,7 +213,7 @@ export function OrdersPage() {
                             <option value="paid">Paid</option>
                             <option value="processing">Processing</option>
                             <option value="shipped">Shipped</option>
-                            <option value="delivered">Delivered</option>
+                            <option value="delivered">Completed</option>
                             <option value="cancelled">Cancelled</option>
                         </Select>
                     </div>
@@ -245,7 +245,7 @@ export function OrdersPage() {
                                     <TableCell>
                                         <div className="text-sm font-medium">{order.customer}</div>
                                         <div className="mt-1 text-[11px] font-medium uppercase tracking-wide text-gray-500">
-                                            {order.orderStatus}
+                                            {order.orderStatus === "delivered" ? "Completed" : order.orderStatus}
                                         </div>
                                         <div className="text-xs text-gray-500">{order.customerEmail || 'N/A'}</div>
                                         <div className="text-xs text-gray-500 mt-1">📞 {order.shippingInfo?.phone || 'N/A'}</div>

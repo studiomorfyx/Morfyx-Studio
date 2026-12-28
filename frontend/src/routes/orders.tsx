@@ -305,7 +305,7 @@ function OrdersPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Order</div>
                           <div className={`inline-flex px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider ${getStatusBadgeClass(order.orderStatus)}`}>
-                            {order.orderStatus}
+                            {order.orderStatus === "delivered" ? "Completed" : order.orderStatus}
                           </div>
                         </div>
                         <div className="mt-1 font-mono text-xs sm:text-sm font-semibold leading-5 break-all text-white/90">

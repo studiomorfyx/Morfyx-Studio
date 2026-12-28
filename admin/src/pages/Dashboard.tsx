@@ -32,7 +32,7 @@ const progressBadge: Record<Progress, { label: string; variant: "info" | "succes
     unpaid: { label: "Not paid", variant: "warning" },
     to_ship: { label: "To ship", variant: "info" },
     shipped: { label: "Shipped", variant: "info" },
-    delivered: { label: "Delivered", variant: "success" },
+    delivered: { label: "Completed", variant: "success" },
     cancelled: { label: "Cancelled", variant: "danger" },
 };
 
