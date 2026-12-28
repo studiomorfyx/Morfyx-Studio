@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { api } from "@/lib/api";
+import { findPincode, INDIAN_STATES, isPincode, type PincodePlace } from "@/lib/pincodes";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -31,6 +32,9 @@ function CheckoutPage() {
     const [orderCreated, setOrderCreated] = useState(false);
     const [payFull, setPayFull] = useState(false);
     const orderPlaced = useRef(false);
+    const latestPincode = useRef("");
+    const filledPlace = useRef<PincodePlace | null>(null);
+    const [pincodeNote, setPincodeNote] = useState("");
 
     const [formData, setFormData] = useState({
         name: user?.name || "",
@@ -82,6 +86,38 @@ function CheckoutPage() {
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
+    const handlePincodeChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const zip = e.target.value.replace(/\D/g, "").slice(0, 6);
+        latestPincode.current = zip;
+        setFormData((prev) => ({ ...prev, zip }));
+        setPincodeNote("");
+        if (zip.length < 6) return;
+
+        try {
+            const place = isPincode(zip) ? await findPincode(zip) : undefined;
+            // Ignore the result if the customer has typed another PIN code meanwhile.
+            if (latestPincode.current !== zip) return;
+            if (place) {
+                filledPlace.current = place;
+                setFormData((prev) => ({ ...prev, city: place.city, state: place.state }));
+                setPincodeNote("City and state filled in. You can change them.");
+            } else {
+                // Do not leave the previous PIN code's city and state behind.
+                const filled = filledPlace.current;
+                if (filled) {
+                    setFormData((prev) => ({
+                        ...prev,
+                        city: prev.city === filled.city ? "" : prev.city,
+                        state: prev.state === filled.state ? "" : prev.state,
+                    }));
+                }
+                setPincodeNote("PIN code not found. Check it, or fill in the city and state yourself.");
+            }
+        } catch {
+            if (latestPincode.current === zip) setPincodeNote("Please fill in the city and state yourself.");
+        }
+    };
+
     const handleCheckout = async (e: React.FormEvent) => {
         e.preventDefault();
         setError("");
@@ -101,8 +137,8 @@ function CheckoutPage() {
                 throw new Error("City and state should only contain letters and spaces");
             }
 
-            if (!/^[A-Za-z0-9\s-]{4,10}$/.test(formData.zip.trim())) {
-                throw new Error("Please enter a valid postal code");
+            if (!isPincode(formData.zip)) {
+                throw new Error("Please enter a valid 6-digit PIN code");
             }
 
             const fullAddress = [formData.addressLine1, formData.addressLine2, formData.landmark]
@@ -337,11 +373,35 @@ function CheckoutPage() {
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs uppercase tracking-[0.2em] text-muted-foreground font-semibold mb-2">
+                                            <label htmlFor="checkout-zip" className="block text-xs uppercase tracking-[0.2em] text-muted-foreground font-semibold mb-2">
+                                                PIN Code
+                                            </label>
+                                            <input
+                                                id="checkout-zip"
+                                                type="text"
+                                                inputMode="numeric"
+                                                autoComplete="postal-code"
+                                                name="zip"
+                                                value={formData.zip}
+                                                onChange={handlePincodeChange}
+                                                className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-neon-blue/50"
+                                                placeholder="6-digit PIN code"
+                                                aria-describedby="checkout-zip-note"
+                                                required
+                                            />
+                                            <p id="checkout-zip-note" role="status" className="mt-1 text-xs text-muted-foreground">
+                                                {pincodeNote}
+                                            </p>
+                                        </div>
+
+                                        <div>
+                                            <label htmlFor="checkout-city" className="block text-xs uppercase tracking-[0.2em] text-muted-foreground font-semibold mb-2">
                                                 City
                                             </label>
                                             <input
+                                                id="checkout-city"
                                                 type="text"
+                                                autoComplete="address-level2"
                                                 name="city"
                                                 value={formData.city}
                                                 onChange={handleInputChange}
@@ -352,33 +412,23 @@ function CheckoutPage() {
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs uppercase tracking-[0.2em] text-muted-foreground font-semibold mb-2">
+                                            <label htmlFor="checkout-state" className="block text-xs uppercase tracking-[0.2em] text-muted-foreground font-semibold mb-2">
                                                 State
                                             </label>
-                                            <input
-                                                type="text"
+                                            <select
+                                                id="checkout-state"
+                                                autoComplete="address-level1"
                                                 name="state"
                                                 value={formData.state}
                                                 onChange={handleInputChange}
                                                 className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-neon-blue/50"
-                                                placeholder="State"
                                                 required
-                                            />
-                                        </div>
-
-                                        <div>
-                                            <label className="block text-xs uppercase tracking-[0.2em] text-muted-foreground font-semibold mb-2">
-                                                PIN / ZIP Code
-                                            </label>
-                                            <input
-                                                type="text"
-                                                name="zip"
-                                                value={formData.zip}
-                                                onChange={handleInputChange}
-                                                className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-neon-blue/50"
-                                                placeholder="Postal code"
-                                                required
-                                            />
+                                            >
+                                                <option value="" className="bg-neutral-900 text-white">Select state</option>
+                                                {INDIAN_STATES.map((state) => (
+                                                    <option key={state} value={state} className="bg-neutral-900 text-white">{state}</option>
+                                                ))}
+                                            </select>
                                         </div>
 
                                         <div>
