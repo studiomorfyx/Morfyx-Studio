@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Sparkles, ShieldCheck, Award, Star } from "lucide-react";
+import { Package, Sparkles, ShieldCheck, Star } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SectionHead } from "./Collections";
@@ -9,9 +9,9 @@ import { useCart } from "@/lib/cart";
 import p2 from "@/assets/prod-4.jpg";
 
 const features = [
-  { icon: Sparkles, t: "Premium Craftsmanship", d: "Handpicked premium figures from master craftsmen." },
-  { icon: ShieldCheck, t: "100% Authentic", d: "Certificate of authenticity with every premium piece." },
-  { icon: Award, t: "Collector Grade", d: "Limited edition and exclusive studio-grade figures." },
+  { icon: Sparkles, t: "Big Shelf Presence", d: "Our largest pieces, up to 35 cm tall." },
+  { icon: Package, t: "Packed With Care", d: "Display stand included, wrapped in protective foam." },
+  { icon: ShieldCheck, t: "Damaged? We Replace It", d: "Send your unboxing video within 24 hours of delivery." },
 ];
 
 export function ImportedCollection() {
@@ -40,7 +40,7 @@ export function ImportedCollection() {
   return (
     <section id="imported" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHead eyebrow="Premium Collection" title="Collector's showcase — Premium Edition" desc="Handcrafted premium figures, available exclusively in India. Each piece is a masterwork." />
+        <SectionHead eyebrow="Premium Collection" title="Go big with Premium Collection" desc="Large display figures that turn a plain shelf into a centrepiece." />
 
         <div className="mt-16 grid lg:grid-cols-[1.05fr_0.95fr] gap-6 lg:gap-8 items-stretch">
           <motion.div
@@ -56,7 +56,7 @@ export function ImportedCollection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
                 <div className="absolute top-5 left-5 inline-flex items-center gap-1.5 rounded-full bg-red-700 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 shadow-lg shadow-black/40">
                   <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" aria-hidden="true" />
-                  Premium · India
+                  Premium pick
                 </div>
                 <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 lg:p-7">
                   <div className="text-[10px] uppercase tracking-[0.3em] text-accent">{topProduct.category}</div>
@@ -106,7 +106,7 @@ export function ImportedCollection() {
               <img src={p2} alt="Premium Collection" className="absolute inset-0 w-full h-full object-cover opacity-60" />
               <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
               <Link to="/imported" className="absolute bottom-0 inset-x-0 p-6 hover:brightness-110 transition">
-                <div className="text-[10px] uppercase tracking-[0.3em] text-accent">Exclusive collection</div>
+                <div className="text-[10px] uppercase tracking-[0.3em] text-accent">Premium collection</div>
                 <div className="font-display text-2xl font-bold mt-1">Browse Premiums →</div>
               </Link>
             </motion.div>

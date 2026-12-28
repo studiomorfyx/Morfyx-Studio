@@ -2,10 +2,8 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 
 const defaultOffers = [
-    "Limited time: 15% off all imported figures",
-    "Free shipping on orders over Rs. 2999",
-    "Bundle deal: Buy 2 get 10% extra off",
-    "New arrivals this week - shop now",
+    "Free shipping on all orders",
+    "Pay 30% now, rest on delivery",
 ];
 
 export function OffersStrip() {

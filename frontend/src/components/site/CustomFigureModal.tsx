@@ -60,7 +60,7 @@ function Modal({ onClose }: { onClose: () => void }) {
 
         <form onSubmit={submit} className="mt-5 sm:mt-6 grid sm:grid-cols-2 gap-3 sm:gap-4">
           <Field label="Your Name" required value={form.name} onChange={(v) => setForm({ ...form, name: v })} placeholder="Hiro Tanaka" />
-          <Field label="Anime Character" required value={form.character} onChange={(v) => setForm({ ...form, character: v })} placeholder="Gojo Satoru" />
+          <Field label="Who or what is it?" required value={form.character} onChange={(v) => setForm({ ...form, character: v })} placeholder="Me and my dog" />
           <Field label="Budget (INR)" required value={form.budget} onChange={(v) => setForm({ ...form, budget: v })} placeholder="₹30,000 – ₹50,000" />
           <FileField fileName={fileName} onChange={setFileName} />
           <div className="sm:col-span-2 flex flex-col gap-2">

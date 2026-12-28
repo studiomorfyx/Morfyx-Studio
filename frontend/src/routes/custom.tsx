@@ -7,20 +7,20 @@ import { Wand2, Brush, Box, MessageCircle } from "lucide-react";
 export const Route = createFileRoute("/custom")({
   head: () => ({
     meta: [
-      { title: "Custom Anime Figures — Morfyx Studio" },
-      { name: "description", content: "Commission a bespoke anime figure. Any character, any pose — sculpted, printed and hand-painted by our master artisans." },
+      { title: "Custom Figures — Morfyx Studio" },
+      { name: "description", content: "Turn your photo, your pet or your own character into a figure." },
       { property: "og:title", content: "Custom Figures — Morfyx Studio" },
-      { property: "og:description", content: "Commission a bespoke anime figure built to your specs." },
+      { property: "og:description", content: "Turn your photo, your pet or your own character into a figure." },
     ],
   }),
   component: CustomPage,
 });
 
 const steps = [
-  { icon: MessageCircle, t: "Send Enquiry", d: "Share your character, pose, scale and reference images." },
-  { icon: Brush, t: "Concept & Sculpt", d: "Our sculptors deliver a 3D preview within 7 days." },
-  { icon: Box, t: "Print & Paint", d: "High-grade resin print, hand-painted by master artisans." },
-  { icon: Wand2, t: "Delivered", d: "Insured, tracked, collector packaging worldwide." },
+  { icon: MessageCircle, t: "Send Enquiry", d: "Share your photos, the pose and the size you want." },
+  { icon: Brush, t: "Agree the Details", d: "We confirm the design, price and time on WhatsApp." },
+  { icon: Box, t: "We Make It", d: "We start once you approve the design." },
+  { icon: Wand2, t: "Delivered", d: "Packed carefully and shipped anywhere in India." },
 ];
 
 function CustomPage() {
@@ -29,7 +29,7 @@ function CustomPage() {
 
   return (
     <PageShell>
-      <PageHero eyebrow="Bespoke Commissions" title="Your dream anime figure" desc="Any character. Any pose. Sculpted to your vision and shipped worldwide." />
+      <PageHero eyebrow="Custom Figures" title="A figure made for you" desc="You, your pet, or a character you created. A gift nobody else can give." />
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">

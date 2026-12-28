@@ -7,9 +7,9 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About — Morfyx Studio" },
-      { name: "description", content: "Morfyx Studio is an India-based anime collectibles studio crafting figures for true collectors." },
+      { name: "description", content: "Morfyx Studio is an online store in India for anime figures, lamps and custom pieces." },
       { property: "og:title", content: "About — Morfyx Studio" },
-      { property: "og:description", content: "Premium anime collectibles studio." },
+      { property: "og:description", content: "Anime figures, lamps and custom pieces." },
     ],
   }),
   component: AboutPage,
@@ -18,16 +18,16 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <PageShell>
-      <PageHero eyebrow="Our Story" title="Crafted in India for collectors" desc="Founded in India, Morfyx Studio blends master craftsmanship with cinematic anime obsession — one figure at a time." />
+      <PageHero eyebrow="Our Story" title="Your shelf deserves a story" desc="Morfyx Studio is an online store in India for people who grew up on anime and never grew out of it." />
       <section className="py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 prose prose-invert">
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Morfyx Studio was founded by collectors, for collectors. Every figure that leaves our single studio in India is sculpted by hand,
-            printed on studio-grade machines, and finished by master painters. We believe anime figures should be heirlooms — not just merchandise.
+            We bring together figures, lamps and display pieces from the stories you love, and deliver them free anywhere in India.
+            You pay 30% to book and the rest when the parcel reaches you.
           </p>
           <p className="text-lg text-muted-foreground leading-relaxed mt-6">
-            From limited edition runs to fully bespoke commissions, our mission is to bring your favorite anime universes
-            into reality with collector-grade precision and luxury packaging.
+            Want something nobody else has? Tell us about your custom figure, whether it is you, your pet or a character of your own.
+            And if anything goes wrong with an order, you can reach a real person on WhatsApp.
           </p>
         </div>
       </section>

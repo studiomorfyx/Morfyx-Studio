@@ -9,9 +9,9 @@ export const Route = createFileRoute("/imported")({
   head: () => ({
     meta: [
       { title: "Premium Collection — Morfyx Studio" },
-      { name: "description", content: "Premium anime figures curated and verified in India for collectors." },
+      { name: "description", content: "Large display figures with free shipping across India." },
       { property: "og:title", content: "Premium Collection — Morfyx Studio" },
-      { property: "og:description", content: "Premium anime figures curated and verified in India for collectors." },
+      { property: "og:description", content: "Large display figures with free shipping across India." },
     ],
   }),
   component: ImportedPage,
@@ -20,12 +20,12 @@ export const Route = createFileRoute("/imported")({
 function ImportedPage() {
   return (
     <PageShell>
-      <PageHero eyebrow="Premium · India Curated" title="Authentic premium figures" desc="Officially licensed pieces, sealed, certified, and shipped across India." />
+      <PageHero eyebrow="Premium Collection" title="Made to be noticed" desc="Our largest display figures, with free shipping across India." />
       <ImportedCollection />
       <ProductsSection
-        eyebrow="Premium Vault"
-        title="Exclusive premium releases"
-        desc="Curated figures from official studios. Tap any figure for full details."
+        eyebrow="All premium pieces"
+        title="Pick your centrepiece"
+        desc="Tap any figure for photos, size and full details."
         productType="imported"
       />
       <FeaturedCarousel />

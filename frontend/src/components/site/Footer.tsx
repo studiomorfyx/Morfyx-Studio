@@ -3,14 +3,11 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Link } from "@tanstack/react-router";
 import { BrandLogo } from "./BrandLogo";
 
-const pageLinks: Record<string, "/returns"> = { Returns: "/returns" };
-
 const cols = [
-  { t: "Shop", links: ["New Arrivals", "Bestsellers", "Limited Editions", "Imported Collection"] },
-  { t: "Brand", links: ["About Us", "Craftsmanship", "Studio", "Press"] },
-  { t: "Support", links: ["Shipping", "Returns", "FAQ", "Contact"] },
-  { t: "Collectors", links: ["Custom Figures", "Membership", "Authenticity"] },
-];
+  { t: "Shop", links: [{ l: "All Products", to: "/shop" }, { l: "Premium Collection", to: "/imported" }, { l: "Custom Figures", to: "/custom" }] },
+  { t: "Support", links: [{ l: "My Orders", to: "/orders" }, { l: "Returns", to: "/returns" }, { l: "Contact", to: "/contact" }] },
+  { t: "Brand", links: [{ l: "About Us", to: "/about" }] },
+] as const;
 
 
 export function Footer() {
@@ -23,10 +20,10 @@ export function Footer() {
           <div>
             <div className="text-xs uppercase tracking-[0.3em] text-accent">Join the forge</div>
             <h3 className="font-display text-3xl sm:text-4xl font-bold mt-3">
-              Early access to <span className="text-gradient-neon">limited drops</span>
+              Hear about <span className="text-gradient-neon">new arrivals</span>
             </h3>
             <p className="text-muted-foreground mt-3">
-              First dibs on new figures, collector previews, and members-only pricing.
+              Be the first to know when new pieces arrive.
             </p>
           </div>
           <form className="flex gap-3" onSubmit={(e) => e.preventDefault()}>
@@ -42,7 +39,7 @@ export function Footer() {
           </form>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 lg:grid-cols-6 gap-10">
+        <div className="mt-16 grid grid-cols-2 lg:grid-cols-5 gap-10">
           <div className="col-span-2">
             <BrandLogo
               className="items-center"
@@ -51,7 +48,7 @@ export function Footer() {
               taglineClassName="text-[10px] tracking-[0.22em] text-muted-foreground sm:text-[11px]"
             />
             <p className="text-sm text-muted-foreground mt-4 max-w-sm">
-              Premium anime figures and custom 3D collectibles crafted in India — shipped across the country from our single studio.
+              Figures, lamps and custom pieces, delivered across India.
             </p>
             <div className="flex gap-2 mt-6">
               <a href="https://www.instagram.com/morfyxstudio?igsh=MWVmdmc2ZGtlYWV1MQ==" target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg glass grid place-items-center hover:glow-cyan transition">
@@ -69,13 +66,9 @@ export function Footer() {
             <div key={c.t}>
               <div className="text-xs uppercase tracking-[0.25em] text-accent mb-4">{c.t}</div>
               <ul className="space-y-2 text-sm">
-                {c.links.map((l) => (
-                  <li key={l}>
-                    {pageLinks[l] ? (
-                      <Link to={pageLinks[l]} className="text-muted-foreground hover:text-foreground transition">{l}</Link>
-                    ) : (
-                      <a href="#" className="text-muted-foreground hover:text-foreground transition">{l}</a>
-                    )}
+                {c.links.map((link) => (
+                  <li key={link.l}>
+                    <Link to={link.to} className="text-muted-foreground hover:text-foreground transition">{link.l}</Link>
                   </li>
                 ))}
               </ul>

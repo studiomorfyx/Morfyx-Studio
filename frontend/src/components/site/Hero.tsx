@@ -22,7 +22,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-accent mb-8"
           >
             <Sparkles className="h-3 w-3" />
-            New Drop · Limited Edition
+            Free shipping across India
           </motion.div>
 
           <motion.h1
@@ -41,8 +41,8 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="mt-6 text-lg text-muted-foreground max-w-xl"
           >
-            Premium anime figures, official imports, and bespoke
-            custom statues — crafted in India and shipped across the country.
+            Figures and lamps that light up your shelf, delivered to your door
+            anywhere in India. Pay 30% now and the rest on delivery.
           </motion.p>
 
           <motion.div
@@ -74,9 +74,9 @@ export function Hero() {
             className="mt-14 grid grid-cols-3 gap-6 max-w-md"
           >
             {[
-              { v: "12K+", l: "Collectors" },
-              { v: "850+", l: "Figures" },
-              { v: "60+", l: "Cities" },
+              { v: "Free", l: "Shipping" },
+              { v: "4-6", l: "Days to deliver" },
+              { v: "30%", l: "Advance only" },
             ].map((s) => (
               <div key={s.l}>
                 <div className="font-display text-3xl font-bold text-gradient-neon">{s.v}</div>
@@ -101,26 +101,19 @@ export function Hero() {
             />
             <img
               src={heroFigure}
-              alt="Premium cyberpunk anime figure"
+              alt="Cyberpunk anime figure on a display base"
               width={1536}
               height={1536}
               className="relative w-full h-auto object-cover"
             />
             {/* Floating stat chips */}
             <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4, repeat: Infinity }}
-              className="absolute top-6 left-6 glass rounded-full px-3 py-1.5 text-xs font-medium"
-            >
-              <span className="text-accent">●</span> Live 3D Preview
-            </motion.div>
-            <motion.div
               animate={{ y: [0, 10, 0] }}
               transition={{ duration: 5, repeat: Infinity }}
               className="absolute bottom-6 right-6 glass rounded-2xl p-3"
             >
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Resin Grade</div>
-              <div className="font-display text-lg text-gradient-neon">AAA+</div>
+              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Pay the rest</div>
+              <div className="font-display text-lg text-gradient-neon">On delivery</div>
             </motion.div>
           </div>
         </motion.div>

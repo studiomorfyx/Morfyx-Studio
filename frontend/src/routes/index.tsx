@@ -7,7 +7,6 @@ import { ProductsSection } from "@/components/site/ProductsSection";
 import { LimitedEdition } from "@/components/site/LimitedEdition";
 import { ImportedCollection } from "@/components/site/ImportedCollection";
 import { FeaturedCarousel } from "@/components/site/FeaturedCarousel";
-import { Showcase3D } from "@/components/site/Showcase3D";
 import { WhyUs } from "@/components/site/WhyUs";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Footer } from "@/components/site/Footer";
@@ -18,10 +17,10 @@ import { useState } from "react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Morfyx Studio — Premium Anime Figures & Custom Collectibles" },
-      { name: "description", content: "Premium anime figures, official imports, and custom commissions. Hand-painted, collector-grade, shipped across India." },
-      { property: "og:title", content: "Morfyx Studio — Premium Anime Figures" },
-      { property: "og:description", content: "Bring your anime universe to reality with collector-grade resin figures and custom commissions crafted in India." },
+      { title: "Morfyx Studio — Anime Figures & Custom Collectibles" },
+      { name: "description", content: "Anime figures, lamps and custom pieces with free shipping across India. Pay 30% now and the rest on delivery." },
+      { property: "og:title", content: "Morfyx Studio — Anime Figures" },
+      { property: "og:description", content: "Anime figures, lamps and custom pieces with free shipping across India." },
     ],
   }),
   component: Index,
@@ -50,7 +49,6 @@ function Index() {
         <LimitedEdition />
         <ImportedCollection />
         <FeaturedCarousel />
-        <Showcase3D />
         <WhyUs />
         <Testimonials />
       </main>

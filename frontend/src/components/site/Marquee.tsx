@@ -1,13 +1,13 @@
 import { Star } from "lucide-react";
 
 const items = [
-  "Hand-Painted Resin",
-  "Imported From Japan",
-  "Limited Editions",
-  "Collector Grade",
-  "Custom Commissions",
-  "Worldwide Shipping",
-  "Premium Quality",
+  "Free Shipping Across India",
+  "30% Advance",
+  "Rest on Delivery",
+  "Delivery in 4-6 Days",
+  "Damaged? We Replace It",
+  "Custom Figures",
+  "WhatsApp Support",
 ];
 
 export function Marquee() {

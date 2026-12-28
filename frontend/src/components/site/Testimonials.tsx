@@ -6,7 +6,6 @@ const reviews = [
   { name: "Raj Sharma", role: "Collector · Mumbai", text: "Morfyx Studio figures are next level! The hand-painted details on my Tanjiro figure are incredible. Worth every rupee.", rating: 5 },
   { name: "Priya Verma", role: "Collector · Delhi", text: "I ordered a custom commission through WhatsApp and the team nailed it. Delivery to Delhi was fast and packaging was pristine.", rating: 5 },
   { name: "Arjun Singh", role: "Collector · Bangalore", text: "Finally, premium anime figures made in India. The quality matches international studios but the customer support is unbeatable.", rating: 5 },
-  { name: "Neha Patel", role: "Collector · Pune", text: "The imported figures are 100% authentic with certificates. My Rem figure is the crown jewel of my collection. Highly recommend!", rating: 5 },
   { name: "Vikram Desai", role: "Collector · Kolkata", text: "Ordered during Diwali sale and got an amazing deal. The resin glow under display lights is stunning. Best purchase ever!", rating: 5 },
 ];
 
@@ -17,7 +16,7 @@ export function Testimonials() {
         <SectionHead
           eyebrow="Loved by collectors"
           title="Join the Morfyx collectors family"
-          desc="Real reviews from collectors across India who trust Morfyx Studio for premium anime figures."
+          desc="What our customers say about their figures."
         />
       </div>
 

@@ -59,7 +59,7 @@ export function FeaturedCarousel() {
                 <div className={s.stock !== undefined && s.stock > 0 ? "text-green-400" : "text-destructive"}>
                   {s.stock !== undefined && s.stock > 0 ? `In Stock (${s.stock})` : "Out of Stock"}
                 </div>
-                <p className="text-muted-foreground">{s.description || "Premium collector-grade figure"}</p>
+                <p className="text-muted-foreground">{s.description}</p>
                 <div className="flex items-center gap-4 mt-2">
                   <div className="font-display text-4xl font-bold text-gradient-neon">{formatPrice(s.price)}</div>
                   <button

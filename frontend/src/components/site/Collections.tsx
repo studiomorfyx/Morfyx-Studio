@@ -164,8 +164,8 @@ export function Collections({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHead
           eyebrow="Featured Collections"
-          title="Forge your favorite universe"
-          desc="Curated drops from every legendary anime — limited runs, collector-grade detail."
+          title="Find your favorite universe"
+          desc="Pick a series and see every figure we have for it."
         />
 
         <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
@@ -227,12 +227,12 @@ export function Collections({
           >
             <div className="absolute inset-0.5 rounded-2xl bg-background/90 grid place-items-center text-center p-6 sm:p-8">
               <div>
-                <div className="text-[10px] uppercase tracking-[0.3em] text-accent">Bespoke Commission</div>
+                <div className="text-[10px] uppercase tracking-[0.3em] text-accent">Made for you</div>
                 <h3 className="font-display text-3xl sm:text-4xl font-bold mt-3">
-                  Custom <span className="text-gradient-neon">Anime Figures</span>
+                  Custom <span className="text-gradient-neon">Figures</span>
                 </h3>
                 <p className="text-sm text-muted-foreground mt-3 max-w-md mx-auto">
-                  Any character, any pose. We sculpt, print, and hand-paint your dream figure.
+                  You, your pet, or a character you created. Send us your photos and we will share the price on WhatsApp.
                 </p>
                 <span className="inline-flex items-center gap-2 mt-5 rounded-full bg-[image:var(--gradient-button)] px-5 py-2.5 text-sm font-semibold text-primary-foreground glow-pink group-hover:scale-105 transition">
                   Request Custom Figure <ArrowUpRight className="h-4 w-4" />

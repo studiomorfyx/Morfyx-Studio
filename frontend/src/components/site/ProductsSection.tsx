@@ -270,7 +270,7 @@ export function ProductsSection({
                                 </div>
 
                                 <div className="mt-2 rounded-2xl border border-border/60 bg-secondary/30 p-4 text-xs text-muted-foreground">
-                                    Ships in 4-6 days. Includes authenticity card, display stand, and protective foam.
+                                    Delivered in 4-6 days. Includes display stand and protective foam.
                                 </div>
                                 <ProductReviews key={activeProduct.id} productId={activeProduct.id} />
                             </div>

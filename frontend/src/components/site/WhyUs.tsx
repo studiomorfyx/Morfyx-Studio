@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
-import { Gem, Brush, Truck, Package, Crown, ShieldCheck } from "lucide-react";
+import { MessageCircle, RefreshCw, ShieldCheck, Truck, Undo2, Wallet } from "lucide-react";
 import { SectionHead } from "./Collections";
 
 const items = [
-  { icon: Gem, t: "Premium Resin Quality", d: "Studio-grade resin sculpts engineered to last decades." },
-  { icon: Brush, t: "Hand-Painted Detail", d: "Every figure finished by master artisans, never mass-painted." },
-  { icon: Truck, t: "Global Shipping", d: "Insured delivery to 60+ countries with full tracking." },
-  { icon: Package, t: "Collector Packaging", d: "Magnetic-close boxes, foam cradles, certificate of authenticity." },
-  { icon: Crown, t: "Limited Editions", d: "Numbered runs that hold and grow their value." },
-  { icon: ShieldCheck, t: "Secure Payments", d: "256-bit encrypted checkout and buyer protection." },
+  { icon: Truck, t: "Free Shipping", d: "Free delivery anywhere in India, usually in 4-6 days." },
+  { icon: Wallet, t: "Pay 30% Now", d: "Book with a 30% advance and pay the rest in cash on delivery." },
+  { icon: RefreshCw, t: "Damaged? We Replace It", d: "Send us your unboxing video within 24 hours of delivery." },
+  { icon: Undo2, t: "Change Your Mind", d: "Cancel before dispatch and get your full advance back." },
+  { icon: ShieldCheck, t: "Secure Payments", d: "Pay by UPI, card or net banking through Razorpay." },
+  { icon: MessageCircle, t: "Real People on WhatsApp", d: "Ask for more photos, sizes or an order update any time." },
 ];
 
 export function WhyUs() {
@@ -17,8 +17,8 @@ export function WhyUs() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHead
           eyebrow="Why Morfyx Studio"
-          title="Built for true collectors"
-          desc="Six reasons collectors across India trust our studio."
+          title="Easy to order, easy to reach"
+          desc="Clear prices, cash on delivery and help when you need it."
         />
 
         <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
