@@ -203,6 +203,13 @@ function OrdersPage() {
     const status = order.paymentInfo?.status;
 
     if (status === "paid") {
+      if (order.orderStatus === "cancelled") {
+        return {
+          label: "Order cancelled",
+          detail: `Paid ${formatCurrency(order.advanceAmount || order.totalAmount || 0)}`
+        };
+      }
+
       // The rest is collected in cash on delivery, so a completed order is fully paid.
       if (order.orderStatus === "delivered") {
         return {

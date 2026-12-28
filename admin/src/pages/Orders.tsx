@@ -7,7 +7,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } fro
 import { Badge } from "../components/ui/badge";
 import { Input } from "../components/ui/input";
 import { Select } from "../components/ui/select";
+import { Button } from "../components/ui/button";
 import { adminApi } from "../lib/api";
+import { formatRupees } from "../utils/money";
 
 interface Order {
     _id: string;
@@ -77,6 +79,7 @@ export function OrdersPage() {
     const [error, setError] = useState("");
     const [search, setSearch] = useState(searchParams.get("orderId") || "");
     const [statusFilter, setStatusFilter] = useState("all");
+    const [cancellingId, setCancellingId] = useState<string | null>(null);
     const [shipmentSaveState, setShipmentSaveState] = useState<Record<string, "idle" | "saving" | "saved" | "error">>({});
     const orderRowRefs = useRef<Record<string, HTMLTableRowElement | null>>({});
 
@@ -125,16 +128,27 @@ export function OrdersPage() {
         });
     }, [search, orders, statusFilter]);
 
-    const updateStatus = async (id: string, orderStatus: string) => {
+    const cancelOrder = async (order: Order) => {
+        const paid = order.paymentStatus === "paid" ? order.advanceAmount || 0 : 0;
+        const confirmed = window.confirm(
+            `Cancel the order of ${order.customer} (${formatRupees(order.total)})?\n\n` +
+            (paid > 0
+                ? `The stock is added back. You still have to refund ${formatRupees(paid)} yourself in Razorpay.\n\n`
+                : "") +
+            "This cannot be undone."
+        );
+        if (!confirmed) return;
+
+        setCancellingId(order._id);
         try {
-            await adminApi.updateOrder(id, { status: orderStatus });
-            setOrders((prev) =>
-                prev.map((order) =>
-                    order._id === id ? { ...order, orderStatus: orderStatus as Order["orderStatus"] } : order
-                )
-            );
+            await adminApi.updateOrder(order._id, { status: "cancelled" });
+            setOrders((prev) => prev.map((o) => o._id === order._id ? { ...o, orderStatus: "cancelled", shipmentStatus: "cancelled" } : o));
         } catch (err) {
-            console.error("Failed to update order status:", err);
+            alert((err as { status?: number })?.status === 409
+                ? "This order is already delivered or cancelled. Refresh the page."
+                : "The order could not be cancelled. Please try again.");
+        } finally {
+            setCancellingId(null);
         }
     };
 
@@ -259,11 +273,11 @@ export function OrdersPage() {
                                     <TableCell>
                                         <div className="text-sm">
                                             <div className="font-semibold">₹{order.total?.toLocaleString()} Total</div>
-                                            {order.paymentStatus === "paid" && (order.orderStatus === "delivered" || order.remainingCOD === 0) ? (
+                                            {order.paymentStatus === "paid" && order.orderStatus !== "cancelled" && (order.orderStatus === "delivered" || order.remainingCOD === 0) ? (
                                                 <div className="text-xs text-green-600 font-medium">Paid in full</div>
                                             ) : order.advanceAmount ? (
                                                 <>
-                                                    <div className="text-xs text-green-600 font-medium">Paid: ₹{order.advanceAmount.toLocaleString()} (30%)</div>
+                                                    <div className="text-xs text-green-600 font-medium">Paid: ₹{order.advanceAmount.toLocaleString()}{order.remainingCOD ? " (30%)" : ""}</div>
                                                     <div className="text-xs text-blue-600 font-medium">COD: ₹{order.remainingCOD?.toLocaleString()} (70%)</div>
                                                 </>
                                             ) : null}
@@ -288,6 +302,13 @@ export function OrdersPage() {
                                                     <span className="text-xs font-semibold text-red-500">Save failed</span>
                                                 )}
                                             </div>
+                                            {order.orderStatus === "cancelled" ? (
+                                                order.paymentStatus === "paid" && order.advanceAmount ? (
+                                                    <p className="mt-2 text-xs text-amber-200">
+                                                        Refund {formatRupees(order.advanceAmount)} in Razorpay, if not done yet.
+                                                    </p>
+                                                ) : null
+                                            ) : (
                                             <div className="mt-2 space-y-2">
                                                 <Input
                                                     placeholder="Tracking ID"
@@ -307,7 +328,6 @@ export function OrdersPage() {
                                                     <option value="picked">Picked</option>
                                                     <option value="shipped">Shipped</option>
                                                     <option value="delivered">Delivered</option>
-                                                    <option value="cancelled">Cancelled</option>
                                                 </Select>
                                                 <div>
                                                     <Input
@@ -336,7 +356,20 @@ export function OrdersPage() {
                                                             ? "Saved"
                                                             : "Save Shipment Details"}
                                                 </button>
+                                                {order.orderStatus !== "delivered" && (
+                                                    <Button
+                                                        type="button"
+                                                        size="sm"
+                                                        variant="outline"
+                                                        className="w-full border-rose-400/40 text-rose-200 hover:bg-rose-500/10"
+                                                        disabled={cancellingId === order._id}
+                                                        onClick={() => cancelOrder(order)}
+                                                    >
+                                                        {cancellingId === order._id ? "Cancelling..." : "Cancel order"}
+                                                    </Button>
+                                                )}
                                             </div>
+                                            )}
                                         </div>
                                     </TableCell>
                                 </TableRow>

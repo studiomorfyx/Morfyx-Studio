@@ -1,3 +1,4 @@
+import type { FilterQuery } from "mongoose";
 import { Order, OrderDocument } from "../models/Order";
 import { Product } from "../models/Product";
 import { ApiError } from "../utils/apiError";
@@ -149,8 +150,12 @@ export const updateOrderStatus = async (
   shipmentStatus?: string,
   deliveryDays?: number
 ) => {
+  // Cancelling also has to return the stock, so it has its own path.
+  if (status === "cancelled" || shipmentStatus === "cancelled") return cancelOrderAsAdmin(id);
+
   const order = await Order.findById(id);
   if (!order) throw new ApiError(404, "Order not found");
+  if (order.orderStatus === "cancelled") throw new ApiError(409, "This order is cancelled");
 
   const hasShipmentUpdate = trackingId !== undefined || shipmentStatus !== undefined;
   const movingToShipmentState = status === "processing" || status === "shipped" || status === "delivered";
@@ -173,7 +178,7 @@ export const updateOrderStatus = async (
   if (shipmentStatus !== undefined) {
     update.shipmentStatus = shipmentStatus;
     const nextStatus = ORDER_STATUS_BY_SHIPMENT[shipmentStatus];
-    if (nextStatus && order.orderStatus !== "cancelled" && status !== "cancelled") {
+    if (nextStatus) {
       update.orderStatus = nextStatus;
     }
   }
@@ -192,14 +197,55 @@ export const updateOrderStatus = async (
   return updatedOrder;
 };
 
-export const cancelOrder = async (id: string, userId: string) => {
-  const order = await Order.findOne({ _id: id, user: userId });
-  if (!order) throw new ApiError(404, "Order not found");
+/**
+ * Cancels an order once and puts paid items back in stock (stock is only taken on payment).
+ * The filter makes the update atomic, so a double click cannot return the stock twice.
+ */
+const cancelMatchingOrder = async (filter: FilterQuery<OrderDocument>, reason: string) => {
+  const order = await Order.findOneAndUpdate(
+    filter,
+    { orderStatus: "cancelled", shipmentStatus: "cancelled", cancellationDate: new Date(), cancellationReason: reason },
+    { new: true }
+  );
+  if (!order) return null;
 
-  order.orderStatus = "cancelled";
-  await order.save();
+  if (order.paymentInfo?.status === "paid") {
+    await Promise.all(
+      order.orderedProducts.map((item) =>
+        Product.updateOne({ _id: item.product }, { $inc: { stock: item.quantity } })
+      )
+    );
+  }
 
   return order;
+};
+
+export const cancelOrderAsAdmin = async (id: string) => {
+  const order = await cancelMatchingOrder(
+    { _id: id, orderStatus: { $nin: ["cancelled", "delivered"] }, shipmentStatus: { $ne: "delivered" } },
+    "Cancelled by the store"
+  );
+  if (order) return order;
+
+  if (!(await Order.exists({ _id: id }))) throw new ApiError(404, "Order not found");
+  throw new ApiError(409, "Delivered or cancelled orders cannot be cancelled");
+};
+
+/** Customers can only cancel before dispatch, as the returns policy says. */
+export const cancelOrder = async (id: string, userId: string) => {
+  const order = await cancelMatchingOrder(
+    {
+      _id: id,
+      user: userId,
+      orderStatus: { $in: ["pending", "paid", "processing"] },
+      shipmentStatus: { $nin: ["picked", "shipped", "delivered", "cancelled"] }
+    },
+    "Cancelled by the customer"
+  );
+  if (order) return order;
+
+  if (!(await Order.exists({ _id: id, user: userId }))) throw new ApiError(404, "Order not found");
+  throw new ApiError(409, "This order can no longer be cancelled");
 };
 
 /**
