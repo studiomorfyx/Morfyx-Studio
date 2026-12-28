@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Sparkles, ShieldCheck, Award } from "lucide-react";
+import { Sparkles, ShieldCheck, Award, Star } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SectionHead } from "./Collections";
@@ -54,8 +54,9 @@ export function ImportedCollection() {
                   <img src={topProduct.img} alt={topProduct.name} className="h-full w-full object-contain object-center" />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-                <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-[var(--gradient-neon)] text-primary-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 glow-pink">
-                  ⭐ Premium · India
+                <div className="absolute top-5 left-5 inline-flex items-center gap-1.5 rounded-full bg-red-700 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 shadow-lg shadow-black/40">
+                  <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" aria-hidden="true" />
+                  Premium · India
                 </div>
                 <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 lg:p-7">
                   <div className="text-[10px] uppercase tracking-[0.3em] text-accent">{topProduct.category}</div>
