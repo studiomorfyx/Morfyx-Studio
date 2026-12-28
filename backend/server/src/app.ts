@@ -24,6 +24,9 @@ import offerStripRoutes from "./routes/offerStrip.routes";
 
 const app = express();
 
+// Railway puts one proxy in front of the app. Without this every visitor shares its IP and its rate limit.
+app.set("trust proxy", 1);
+
 // Security middleware
 app.use(helmet({
   contentSecurityPolicy: env.nodeEnv === "production",
