@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/site/PageShell";
 import { useAuth } from "@/lib/auth";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
+import { ReviewDialog, type MyReview } from "@/components/site/ReviewDialog";
 
 export const Route = createFileRoute("/orders")({
   head: () => ({
@@ -27,7 +28,7 @@ interface Order {
   deliveryDays?: number;
   trackingId?: string;
   totalAmount: number;
-  orderedProducts: Array<{ name: string; quantity: number; price: number; image?: string }>;
+  orderedProducts: Array<{ product?: string | { _id?: string }; name: string; quantity: number; price: number; image?: string }>;
   createdAt: string;
   updatedAt?: string;
 }
@@ -43,6 +44,25 @@ function OrdersPage() {
   const [successMessage, setSuccessMessage] = useState(
     search?.success ? search?.message || "Payment verified and order placed. Your order is being processed." : ""
   );
+
+  const [myReviews, setMyReviews] = useState<Record<string, MyReview>>({});
+  const [reviewTarget, setReviewTarget] = useState<{ id: string; name: string } | null>(null);
+
+  const loadMyReviews = useCallback(async () => {
+    try {
+      const response = await api.getMyReviews();
+      const items: MyReview[] = response.data?.items ?? [];
+      setMyReviews(Object.fromEntries(items.map((review) => [review.productId, review])));
+    } catch {
+      // The orders list still works without the review state.
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isAuthenticated) loadMyReviews();
+  }, [isAuthenticated, loadMyReviews]);
+
+  const closeReview = useCallback(() => setReviewTarget(null), []);
 
   useEffect(() => {
     if (search?.success) {
@@ -340,12 +360,28 @@ function OrdersPage() {
                       <div className="mt-4 pt-4 border-t border-white/10">
                         <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">Items</div>
                         <div className="grid gap-2 sm:grid-cols-2">
-                          {order.orderedProducts.map((item, idx) => (
+                          {order.orderedProducts.map((item, idx) => {
+                            const productId = typeof item?.product === "string" ? item.product : item?.product?._id;
+                            const canReview =
+                              Boolean(productId) &&
+                              order.orderStatus !== "cancelled" &&
+                              (order.orderStatus === "delivered" || order.shipmentStatus === "delivered");
+                            return (
                             <div key={idx} className="flex items-center justify-between rounded-xl border border-white/10 bg-black/10 px-3 py-2 text-sm gap-3 min-w-0">
                               <span className="min-w-0 flex-1 truncate text-muted-foreground">{item?.name || `Product (${item?.quantity || 1}x)`}</span>
                               <span className="shrink-0 text-white/90">x{item?.quantity || 1}</span>
+                              {canReview && productId && (
+                                <button
+                                  type="button"
+                                  onClick={() => setReviewTarget({ id: productId, name: item.name })}
+                                  className="shrink-0 rounded-full border border-accent/50 px-3 py-1 text-xs font-semibold text-accent hover:bg-accent/10 transition"
+                                >
+                                  {myReviews[productId] ? "Edit review" : "Rate product"}
+                                </button>
+                              )}
                             </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </div>
                     )}
@@ -398,6 +434,16 @@ function OrdersPage() {
           </div>
         </div>
       </section>
+
+      {reviewTarget && (
+        <ReviewDialog
+          key={reviewTarget.id}
+          product={reviewTarget}
+          existing={myReviews[reviewTarget.id]}
+          onClose={closeReview}
+          onSaved={loadMyReviews}
+        />
+      )}
     </PageShell>
   );
 }

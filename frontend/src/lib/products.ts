@@ -13,6 +13,7 @@ export type Product = {
     price: number;
     oldPrice?: number;
     rating: number;
+    reviewCount?: number;
     badge?: string;
     img: string;
     category: string;
@@ -102,7 +103,8 @@ function mapApiProduct(p: any, type: ProductType): Product {
         name: p.name,
         price: p.price,
         oldPrice: p.discountPrice && p.discountPrice > 0 ? p.discountPrice : undefined,
-        rating: p.rating || 4.5,
+        rating: p.rating || 0,
+        reviewCount: Array.isArray(p.reviews) ? p.reviews.length : 0,
         badge: p.badge || (p.featured ? "Featured" : undefined),
         img: images[0],
         images,

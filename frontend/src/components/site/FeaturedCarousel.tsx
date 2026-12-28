@@ -1,6 +1,7 @@
+import { ProductRating } from "@/components/site/StarRating";
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { SectionHead } from "./Collections";
 import { useAllProducts, formatPrice, type Product } from "@/lib/products";
@@ -53,7 +54,7 @@ export function FeaturedCarousel() {
                 </div>
                 <h3 className="font-display text-4xl sm:text-5xl font-bold">{s.name}</h3>
                 <div className="flex items-center gap-1">
-                  {Array.from({ length: Math.round(s.rating || 5) }).map((_, j) => <Star key={j} className="h-4 w-4 fill-accent text-accent" />)}
+                  <ProductRating rating={s.rating} count={s.reviewCount ?? 0} />
                 </div>
                 <div className={s.stock !== undefined && s.stock > 0 ? "text-green-400" : "text-destructive"}>
                   {s.stock !== undefined && s.stock > 0 ? `In Stock (${s.stock})` : "Out of Stock"}

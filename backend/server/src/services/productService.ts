@@ -4,7 +4,11 @@ import { Category } from "../models/Category";
 import { ApiError } from "../utils/apiError";
 import { parsePagination } from "../utils/pagination";
 
-export const createProduct = async (payload: any) => {
+// Ratings come only from customer reviews, never from the product form.
+const withoutRating = ({ rating: _rating, reviews: _reviews, ...payload }: any) => payload;
+
+export const createProduct = async (input: any) => {
+  const payload = withoutRating(input);
   const origin = payload.origin === "imported" || payload.productType === "imported" ? "imported" : "local";
   const productType = payload.productType || (origin === "imported" ? "imported" : "standard");
   const slug = slugify(payload.name, { lower: true, strict: true });
@@ -14,7 +18,8 @@ export const createProduct = async (payload: any) => {
   return Product.create({ ...payload, slug, origin, productType });
 };
 
-export const updateProduct = async (id: string, payload: any) => {
+export const updateProduct = async (id: string, input: any) => {
+  const payload = withoutRating(input);
   if (payload.origin || payload.productType) {
     const origin = payload.origin === "imported" || payload.productType === "imported" ? "imported" : "local";
     payload.origin = origin;
@@ -43,7 +48,7 @@ export const getProduct = async (idOrSlug: string) => {
     ? { _id: idOrSlug }
     : { slug: idOrSlug };
 
-  const product = await Product.findOne(query).populate("animeCategory").populate("reviews");
+  const product = await Product.findOne(query).populate("animeCategory");
   if (!product) throw new ApiError(404, "Product not found");
 
   return product;

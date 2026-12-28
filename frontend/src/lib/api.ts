@@ -207,8 +207,19 @@ class ApiClient {
     // Reviews
     async getReviews(productId: string, page: number = 1, limit: number = 10) {
         return this.request<any>(
-            `/reviews?productId=${productId}&page=${page}&limit=${limit}`
+            `/reviews/product/${productId}?page=${page}&limit=${limit}`
         );
+    }
+
+    async getMyReviews() {
+        return this.request<any>("/reviews/mine");
+    }
+
+    async updateReview(id: string, data: { rating: number; comment: string }) {
+        return this.request(`/reviews/${id}`, {
+            method: "PUT",
+            body: JSON.stringify(data),
+        });
     }
 
     async createReview(reviewData: {

@@ -309,6 +309,13 @@ class AdminApiClient {
         return this.request<any>(`/reviews?${query}`);
     }
 
+    async setReviewHidden(id: string, hidden: boolean) {
+        return this.request<any>(`/reviews/${id}/hidden`, {
+            method: "PATCH",
+            body: JSON.stringify({ hidden }),
+        });
+    }
+
     // Customers
     async getCustomers(params?: {
         page?: number;

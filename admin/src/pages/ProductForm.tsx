@@ -22,7 +22,6 @@ const emptyProduct = {
     categoryId: "",  // Changed: store ID not name
     price: 0,
     discountPrice: 0,
-    rating: 4.8,
     badge: "",
     images: [] as { file?: File; url?: string }[],
     description: "",
@@ -86,7 +85,6 @@ export function ProductFormPage() {
                         categoryId: p.categoryId || p.category || "",  // Use categoryId from API
                         price: p.price || 0,
                         discountPrice: p.discountPrice || 0,
-                        rating: p.rating || 4.8,
                         badge: p.badge || "",
                         images: (p.images && Array.isArray(p.images)) ? p.images : (p.imageUrl ? [{ url: p.imageUrl }] : []),
                         description: p.description || "",
@@ -366,16 +364,6 @@ export function ProductFormPage() {
                                     placeholder="Example: New, Limited, Hot"
                                     value={form.badge}
                                     onChange={(event) => setForm({ ...form, badge: event.target.value })}
-                                />
-                            </div>
-                            <div className="space-y-2">
-                                <label className="text-xs text-mutedForeground">Rating (0-5)</label>
-                                <Input
-                                    type="number"
-                                    step="0.1"
-                                    placeholder="4.8"
-                                    value={form.rating}
-                                    onChange={(event) => setForm({ ...form, rating: Number(event.target.value) })}
                                 />
                             </div>
                             <div className="flex items-center gap-3 text-sm">

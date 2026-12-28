@@ -1,8 +1,10 @@
 import { useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Box, ShoppingBag, Star, X } from "lucide-react";
+import { Box, ShoppingBag, X } from "lucide-react";
 import { toast } from "sonner";
 import { SectionHead } from "./Collections";
+import { ProductRating } from "./StarRating";
+import { ProductReviews } from "./ProductReviews";
 import { formatPrice, type Product, type ProductType, useAllProducts, useProducts } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 import { useProductDetail } from "@/lib/productDetailContext";
@@ -236,10 +238,7 @@ export function ProductsSection({
                                     {activeProduct.name}
                                 </h3>
                                 <div className="flex items-center gap-1 text-xs">
-                                    {Array.from({ length: 5 }).map((_, j) => (
-                                        <Star key={j} className="h-3 w-3 fill-accent text-accent" />
-                                    ))}
-                                    <span className="text-muted-foreground ml-1">{activeProduct.rating}</span>
+                                    <ProductRating rating={activeProduct.rating} count={activeProduct.reviewCount ?? 0} />
                                     <span className="mx-2 text-muted-foreground">&bull;</span>
                                     <span className={activeProduct.stock !== undefined && activeProduct.stock > 0 ? "text-green-400" : "text-destructive"}>
                                         {activeProduct.stock !== undefined && activeProduct.stock > 0 ? `In Stock (${activeProduct.stock})` : "Out of Stock"}
@@ -273,6 +272,7 @@ export function ProductsSection({
                                 <div className="mt-2 rounded-2xl border border-border/60 bg-secondary/30 p-4 text-xs text-muted-foreground">
                                     Ships in 4-6 days. Includes authenticity card, display stand, and protective foam.
                                 </div>
+                                <ProductReviews key={activeProduct.id} productId={activeProduct.id} />
                             </div>
                         </div>
                     </div>
@@ -333,10 +333,7 @@ function ProductCard({
 
             <div className="p-4 sm:p-5 flex flex-col gap-2 sm:gap-3 flex-1">
                 <div className="flex items-center gap-1 text-xs">
-                    {Array.from({ length: 5 }).map((_, j) => (
-                        <Star key={j} className="h-3 w-3 fill-accent text-accent" />
-                    ))}
-                    <span className="text-muted-foreground ml-1">{product.rating}</span>
+                    <ProductRating rating={product.rating} count={product.reviewCount ?? 0} />
                 </div>
                 <div className="text-[10px] uppercase tracking-[0.3em] text-accent">
                     {product.category}
