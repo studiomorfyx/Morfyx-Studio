@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/site/PageShell";
 import { useAuth } from "@/lib/auth";
@@ -30,6 +30,7 @@ function CheckoutPage() {
     const [error, setError] = useState("");
     const [orderCreated, setOrderCreated] = useState(false);
     const [payFull, setPayFull] = useState(false);
+    const orderPlaced = useRef(false);
 
     const [formData, setFormData] = useState({
         name: user?.name || "",
@@ -45,6 +46,8 @@ function CheckoutPage() {
     });
 
     useEffect(() => {
+        // Clearing the cart after payment must not send the customer back to the shop.
+        if (orderPlaced.current) return;
         if (!isAuthenticated) {
             navigate({ to: "/login" });
         }
@@ -170,6 +173,7 @@ function CheckoutPage() {
                         if (verifyResponse?.success || verifyResponse?.data?.success) {
                             // Show success toast, clear cart and redirect
                             toast.success(verifyResponse?.message || verifyResponse?.data?.message || "Payment verified and order placed.");
+                            orderPlaced.current = true;
                             clear();
                             navigate({
                                 to: "/orders",

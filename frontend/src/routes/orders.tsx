@@ -76,12 +76,6 @@ function OrdersPage() {
       return;
     }
 
-    // Clear success message after 5 seconds
-    if (successMessage) {
-      const timer = setTimeout(() => setSuccessMessage(""), 5000);
-      return () => clearTimeout(timer);
-    }
-
     const fetchOrders = async () => {
       try {
         setLoading(true);
@@ -117,7 +111,13 @@ function OrdersPage() {
     return () => {
       window.clearInterval(intervalId);
     };
-  }, [isAuthenticated, navigate, successMessage, pagination.page, pagination.limit]);
+  }, [isAuthenticated, navigate, pagination.page, pagination.limit]);
+
+  useEffect(() => {
+    if (!successMessage) return;
+    const timer = setTimeout(() => setSuccessMessage(""), 10000);
+    return () => clearTimeout(timer);
+  }, [successMessage]);
 
   const getStatusColor = (status: string) => {
     switch (status) {
