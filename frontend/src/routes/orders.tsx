@@ -203,6 +203,14 @@ function OrdersPage() {
     const status = order.paymentInfo?.status;
 
     if (status === "paid") {
+      // The rest is collected in cash on delivery, so a completed order is fully paid.
+      if (order.orderStatus === "delivered") {
+        return {
+          label: "Paid in full",
+          detail: `Paid ${formatCurrency(order.totalAmount || 0)}`
+        };
+      }
+
       if (order.paymentInfo?.paymentFor === "full") {
         return {
           label: "Full Payment Done",

@@ -259,7 +259,9 @@ export function OrdersPage() {
                                     <TableCell>
                                         <div className="text-sm">
                                             <div className="font-semibold">₹{order.total?.toLocaleString()} Total</div>
-                                            {order.advanceAmount ? (
+                                            {order.paymentStatus === "paid" && (order.orderStatus === "delivered" || order.remainingCOD === 0) ? (
+                                                <div className="text-xs text-green-600 font-medium">Paid in full</div>
+                                            ) : order.advanceAmount ? (
                                                 <>
                                                     <div className="text-xs text-green-600 font-medium">Paid: ₹{order.advanceAmount.toLocaleString()} (30%)</div>
                                                     <div className="text-xs text-blue-600 font-medium">COD: ₹{order.remainingCOD?.toLocaleString()} (70%)</div>
