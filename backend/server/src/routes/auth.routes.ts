@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   adminLogin,
+  changePassword,
   forgotPassword,
   login,
   logout,
@@ -22,6 +23,7 @@ router.post("/refresh", refresh);
 router.post("/logout", logout);
 router.post("/forgot-password", authLimiter, forgotPassword);
 router.post("/reset-password", authLimiter, resetPassword);
+router.post("/change-password", authLimiter, requireAuth, changePassword);
 router.get("/me", requireAuth, me);
 router.put("/me", requireAuth, updateMe);
 

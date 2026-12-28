@@ -16,7 +16,7 @@ import {
   verifyRefreshToken
 } from "../utils/token";
 import { env } from "../config/env";
-import bcrypt from "bcryptjs";
+import { assertActiveSession } from "../services/sessionService";
 import crypto from "crypto";
 
 function normalizePhone(phone: string) {
@@ -25,6 +25,13 @@ function normalizePhone(phone: string) {
 
 function isValidPhone(phone: string) {
   return /^[0-9]{10}$/.test(phone);
+}
+
+// bcrypt only uses the first 72 bytes of a password.
+function assertStrongPassword(password: unknown): asserts password is string {
+  if (typeof password !== "string" || password.length < 10 || Buffer.byteLength(password) > 72) {
+    throw new ApiError(400, "Password must be 10 to 72 characters");
+  }
 }
 
 export const register = asyncHandler(async (req: Request, res: Response) => {
@@ -64,9 +71,16 @@ export const refresh = asyncHandler(async (req: Request, res: Response) => {
   const token = req.cookies?.refresh_token;
   if (!token) throw new ApiError(401, "Missing refresh token");
 
-  const decoded = verifyRefreshToken(token) as { id: string; role: "admin" | "customer" };
-  const accessToken = signAccessToken({ id: decoded.id, role: decoded.role });
-  const refreshToken = signRefreshToken({ id: decoded.id, role: decoded.role });
+  let decoded: { id: string; role: "admin" | "customer"; iat?: number };
+  try {
+    decoded = verifyRefreshToken(token) as typeof decoded;
+  } catch {
+    throw new ApiError(401, "Invalid refresh token");
+  }
+
+  const session = await assertActiveSession(decoded);
+  const accessToken = signAccessToken(session);
+  const refreshToken = signRefreshToken(session);
 
   setAuthCookies(req, res, accessToken, refreshToken);
   sendSuccess(res, { accessToken }, "Token refreshed");
@@ -89,6 +103,7 @@ export const forgotPassword = asyncHandler(async (req: Request, res: Response) =
 export const resetPassword = asyncHandler(async (req: Request, res: Response) => {
   const { token, password } = req.body;
   if (!token || !password) throw new ApiError(400, "Missing fields");
+  assertStrongPassword(password);
 
   const tokenHash = crypto.createHash("sha256").update(String(token)).digest("hex");
   const user = await User.findOne({
@@ -98,13 +113,33 @@ export const resetPassword = asyncHandler(async (req: Request, res: Response) =>
 
   if (!user) throw new ApiError(404, "User not found");
 
-  const salt = await bcrypt.genSalt(10);
-  user.password = await bcrypt.hash(password, salt);
+  // The User model hashes the password on save.
+  user.password = password;
   user.resetPasswordTokenHash = undefined;
   user.resetPasswordExpiresAt = undefined;
   await user.save();
 
   sendSuccess(res, {}, "Password reset successful");
+});
+
+export const changePassword = asyncHandler(async (req: Request, res: Response) => {
+  const { currentPassword, newPassword } = req.body;
+  if (typeof currentPassword !== "string" || !currentPassword) throw new ApiError(400, "Missing fields");
+  assertStrongPassword(newPassword);
+  if (newPassword === currentPassword) throw new ApiError(400, "Choose a different password");
+
+  const user = await User.findById(req.user?.id).select("+password");
+  if (!user) throw new ApiError(404, "User not found");
+  if (!(await user.comparePassword(currentPassword))) throw new ApiError(403, "Current password is incorrect");
+
+  user.password = newPassword;
+  await user.save();
+
+  const session = { id: user.id, role: user.role };
+  const accessToken = signAccessToken(session);
+  setAuthCookies(req, res, accessToken, signRefreshToken(session));
+
+  sendSuccess(res, { accessToken }, "Password changed");
 });
 
 export const me = asyncHandler(async (req: Request, res: Response) => {

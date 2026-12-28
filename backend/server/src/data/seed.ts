@@ -11,6 +11,12 @@ const categories = [
   "Attack on Titan"
 ];
 
+const adminEmail = process.env.ADMIN_EMAIL;
+const adminPassword = process.env.ADMIN_PASSWORD;
+if (!adminEmail || !adminPassword) {
+  throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD before running this seed");
+}
+
 const seed = async () => {
   await connectDb();
 
@@ -21,8 +27,8 @@ const seed = async () => {
 
   await User.create({
     name: "Admin",
-    email: "admin@morfyx.studio",
-    password: "Admin@12345",
+    email: adminEmail,
+    password: adminPassword,
     role: "admin"
   });
 

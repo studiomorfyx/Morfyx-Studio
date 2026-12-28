@@ -17,6 +17,7 @@ export interface UserDocument extends Document {
   email: string;
   password: string;
   phone?: string;
+  passwordChangedAt?: Date;
   resetPasswordTokenHash?: string;
   resetPasswordExpiresAt?: Date;
   addresses: Address[];
@@ -48,6 +49,7 @@ const userSchema = new Schema<UserDocument>(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     password: { type: String, required: true, select: false },
     phone: { type: String },
+    passwordChangedAt: { type: Date, select: false },
     resetPasswordTokenHash: { type: String, select: false },
     resetPasswordExpiresAt: { type: Date, select: false },
     addresses: { type: [addressSchema], default: [] },
@@ -62,6 +64,7 @@ userSchema.pre("save", async function (next) {
   if (!this.isModified("password")) return next();
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);
+  if (!this.isNew) this.passwordChangedAt = new Date();
   next();
 });
 

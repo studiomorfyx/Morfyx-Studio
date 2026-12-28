@@ -1,8 +1,10 @@
 import { Request, Response, NextFunction } from "express";
 import { ApiError } from "../utils/apiError";
 import { verifyAccessToken } from "../utils/token";
+import { assertActiveSession } from "../services/sessionService";
+import { asyncHandler } from "../utils/asyncHandler";
 
-export const requireAuth = (req: Request, _res: Response, next: NextFunction) => {
+export const requireAuth = asyncHandler(async (req: Request, _res: Response, next: NextFunction) => {
   const header = req.headers.authorization;
   const tokenFromHeader = header?.startsWith("Bearer ") ? header.split(" ")[1] : undefined;
   const token = tokenFromHeader || req.cookies?.access_token;
@@ -11,7 +13,13 @@ export const requireAuth = (req: Request, _res: Response, next: NextFunction) =>
     throw new ApiError(401, "Unauthorized");
   }
 
-  const decoded = verifyAccessToken(token) as { id: string; role: "admin" | "customer" };
-  req.user = { id: decoded.id, role: decoded.role };
+  let decoded: { id: string; role: "admin" | "customer"; iat?: number };
+  try {
+    decoded = verifyAccessToken(token) as typeof decoded;
+  } catch {
+    throw new ApiError(401, "Unauthorized");
+  }
+
+  req.user = await assertActiveSession(decoded);
   next();
-};
+});

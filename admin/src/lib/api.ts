@@ -81,7 +81,9 @@ class AdminApiClient {
             const error = await response.json().catch(() => ({
                 message: `HTTP ${response.status}`,
             }));
-            throw new Error(error.message || "API request failed");
+            throw Object.assign(new Error(error.message || "API request failed"), {
+                status: response.status,
+            });
         }
 
         return response.json();
@@ -123,6 +125,17 @@ class AdminApiClient {
         return this.request("/auth/refresh", {
             method: "POST",
         });
+    }
+
+    async changePassword(data: { currentPassword: string; newPassword: string }) {
+        const response = await this.request<any>("/auth/change-password", {
+            method: "POST",
+            body: JSON.stringify(data),
+        });
+        if (response?.data?.accessToken) {
+            this.setAuthToken(response.data.accessToken);
+        }
+        return response;
     }
 
     // Products (Admin CRUD)
