@@ -48,7 +48,7 @@ const ideas = [
 const steps = [
   { icon: MessageCircle, t: "Send Enquiry", d: "Share your photos, the pose and the size you want." },
   { icon: Brush, t: "Agree the Details", d: "We confirm the design, price and time on WhatsApp." },
-  { icon: Box, t: "We Make It", d: "We start once you approve the design." },
+  { icon: Box, t: "We Make It", d: "We start once you approve the design. This takes at least one week." },
   { icon: Truck, t: "Delivered", d: "Packed carefully and shipped anywhere in India." },
 ];
 
@@ -63,7 +63,7 @@ const checklist = [
 const faqs = [
   { q: "How much does a custom figure cost?", a: `Prices start at ₹${START_PRICE}. The final price depends on the size and the detail, and we tell you before you confirm the order.` },
   { q: "Can you make a figure from my photo?", a: "Yes. Send us clear photos on WhatsApp and tell us the pose you want. The clearer the photo, the closer the likeness." },
-  { q: "How long does it take?", a: "It depends on the size and the design. We give you a date on WhatsApp before you confirm. If it is a gift, tell us the date early." },
+  { q: "How long does it take?", a: "Making a custom figure takes at least one week, and delivery time is extra. Bigger or more detailed figures take longer. We give you a date on WhatsApp before you confirm, so tell us early if it is a gift." },
   { q: "Do you deliver outside Lucknow?", a: "Yes. We are based in Lucknow and ship across India." },
 ];
 
