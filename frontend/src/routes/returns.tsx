@@ -46,6 +46,15 @@ function ReturnsPage() {
           </p>
           <p>The money goes back to the card, UPI or bank account you paid from. Your bank may take a few more working days to show it.</p>
           <p>Once an order is dispatched, it cannot be cancelled.</p>
+          <p>Custom figures follow a different rule, given below.</p>
+        </PolicyCard>
+
+        <PolicyCard title="Custom figures">
+          <p>
+            You can cancel a custom figure for a full refund <strong className="text-foreground">until you approve the design</strong>.
+            After that we start making it, and the advance cannot be refunded.
+          </p>
+          <p>If your custom figure arrives damaged or wrong, we still replace it. Send us your unboxing video within 24 hours of delivery.</p>
         </PolicyCard>
 
         <PolicyCard title="Contact us">

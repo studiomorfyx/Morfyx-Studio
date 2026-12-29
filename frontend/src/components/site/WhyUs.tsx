@@ -6,7 +6,7 @@ const items = [
   { icon: Truck, t: "Free Shipping", d: "Free delivery anywhere in India, usually in 4-6 days." },
   { icon: Wallet, t: "Partial COD Available", d: "Pay a small part online to book, and the rest in cash on delivery." },
   { icon: RefreshCw, t: "Damaged? We Replace It", d: "Send us your unboxing video within 24 hours of delivery." },
-  { icon: Undo2, t: "Change Your Mind", d: "Cancel before dispatch and get your full advance back." },
+  { icon: Undo2, t: "Change Your Mind", d: "Cancel before dispatch and get your full advance back. Custom figures have their own rule." },
   { icon: ShieldCheck, t: "Secure Payments", d: "Pay by UPI, card or net banking through Razorpay." },
   { icon: MessageCircle, t: "Real People on WhatsApp", d: "Ask for more photos, sizes or an order update any time." },
 ];
