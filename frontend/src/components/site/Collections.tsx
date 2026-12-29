@@ -145,7 +145,7 @@ export function Collections({
       }));
     }
 
-    return source.map((category) => {
+    const items = source.map((category) => {
       const name = category.name;
       const normalized = normalizeCategory(name);
 
@@ -157,6 +157,9 @@ export function Collections({
         description: category.description,
       };
     });
+
+    // Hide empty categories, but keep them all while the products are still loading.
+    return productCounts.size > 0 ? items.filter((item) => item.count > 0) : items;
   }, [categories, productCounts]);
 
   return (
@@ -199,7 +202,7 @@ export function Collections({
               <div className="absolute inset-0 p-4 sm:p-5 flex flex-col justify-between">
                 <div className="flex justify-between items-start">
                   <span className="glass rounded-full px-2.5 py-1 text-[9px] uppercase tracking-[0.18em]">
-                    {c.count} items
+                    {c.count} {c.count === 1 ? "item" : "items"}
                   </span>
                   <span className="h-8 w-8 rounded-full glass grid place-items-center group-hover:glow-pink transition">
                     <ArrowUpRight className="h-3.5 w-3.5" />
