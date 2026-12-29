@@ -18,36 +18,35 @@ type CartContextValue = {
     updateQty: (productId: string, qty: number) => void;
     removeItem: (productId: string) => void;
     clear: () => void;
+    /** False until the saved cart has been read from the browser. */
+    ready: boolean;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-    const [items, setItems] = useState<CartItem[]>(() => {
-        if (typeof window === "undefined") {
-            return [];
-        }
+    const [items, setItems] = useState<CartItem[]>([]);
+    const [ready, setReady] = useState(false);
 
+    // Read after mount, so the server and the browser first render the same empty cart.
+    useEffect(() => {
         try {
-            const stored = window.localStorage.getItem(cartStorageKey);
-            if (!stored) {
-                return [];
-            }
-
-            const parsed = JSON.parse(stored) as CartItem[];
-            return Array.isArray(parsed) ? parsed : [];
+            const parsed = JSON.parse(window.localStorage.getItem(cartStorageKey) || "[]");
+            if (Array.isArray(parsed)) setItems(parsed);
         } catch {
-            return [];
+            // Ignore a damaged saved cart.
         }
-    });
+        setReady(true);
+    }, []);
 
     useEffect(() => {
+        if (!ready) return;
         try {
             window.localStorage.setItem(cartStorageKey, JSON.stringify(items));
         } catch {
             // Ignore storage failures and keep the cart functional in memory.
         }
-    }, [items]);
+    }, [items, ready]);
 
     const addItem = (product: Product) => {
         const stockLimit = typeof product.stock === "number" ? product.stock : Number.POSITIVE_INFINITY;
@@ -122,8 +121,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     );
 
     const value = useMemo(
-        () => ({ items, itemCount, subtotal, addItem, updateQty, removeItem, clear }),
-        [items, itemCount, subtotal],
+        () => ({ items, itemCount, subtotal, addItem, updateQty, removeItem, clear, ready }),
+        [items, itemCount, subtotal, ready],
     );
 
     return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

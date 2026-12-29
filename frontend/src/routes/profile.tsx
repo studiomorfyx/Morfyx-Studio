@@ -1,3 +1,5 @@
+import { privatePageSeo } from "@/lib/seo";
+import { RequireReady } from "@/components/site/RequireReady";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/site/PageShell";
@@ -14,10 +16,12 @@ function isValidPhone(phone: string) {
 }
 
 export const Route = createFileRoute("/profile")({
-    head: () => ({
-        meta: [{ title: "My Profile — Morfyx Studio" }],
-    }),
-    component: ProfilePage,
+  head: () => privatePageSeo("My Profile — Morfyx Studio"),
+    component: () => (
+    <RequireReady>
+      <ProfilePage />
+    </RequireReady>
+  ),
 });
 
 function ProfilePage() {

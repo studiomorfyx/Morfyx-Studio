@@ -14,6 +14,7 @@ import { CustomFigureModalProvider } from "@/components/site/CustomFigureModal";
 import { FloatingWhatsAppButton } from "@/components/site/FloatingWhatsAppButton";
 import { CartProvider } from "@/lib/cart";
 import { AuthProvider } from "@/lib/auth";
+import { SITE_URL } from "@/lib/seo";
 import { ProductDetailProvider } from "@/lib/productDetailContext";
 
 function NotFoundComponent() {
@@ -79,13 +80,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Morfyx Studio" },
-      { name: "description", content: "Custom anime figures and collectibles." },
+      { name: "description", content: "Figures, lamps and custom pieces." },
       { name: "author", content: "Morfyx Studio" },
       { property: "og:title", content: "Morfyx Studio" },
-      { property: "og:description", content: "Custom anime figures and collectibles." },
+      { property: "og:description", content: "Figures, lamps and custom pieces." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@MorfyxStudio" },
+      { property: "og:site_name", content: "Morfyx Studio" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: `${SITE_URL}/share-card.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "icon", type: "image/png", href: "/logo-m.png", sizes: "32x32" },
@@ -97,6 +102,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap",
       },
       { rel: "stylesheet", href: appCss },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "OnlineStore",
+          name: "Morfyx Studio",
+          url: SITE_URL,
+          logo: `${SITE_URL}/logo-m.png`,
+          email: "morfyxstudio@gmail.com",
+          telephone: "+91 9696881479",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Lucknow",
+            addressRegion: "Uttar Pradesh",
+            addressCountry: "IN",
+          },
+          sameAs: ["https://www.instagram.com/morfyxstudio"],
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,

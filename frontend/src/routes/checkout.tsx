@@ -1,3 +1,5 @@
+import { privatePageSeo } from "@/lib/seo";
+import { RequireReady } from "@/components/site/RequireReady";
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/site/PageShell";
@@ -10,10 +12,12 @@ import { AlertCircle, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/checkout")({
-    head: () => ({
-        meta: [{ title: "Checkout — Morfyx Studio" }],
-    }),
-    component: CheckoutPage,
+  head: () => privatePageSeo("Checkout — Morfyx Studio"),
+    component: () => (
+    <RequireReady>
+      <CheckoutPage />
+    </RequireReady>
+  ),
 });
 
 interface RazorpayResponse {

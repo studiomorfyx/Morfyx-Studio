@@ -1,3 +1,4 @@
+import { privatePageSeo } from "@/lib/seo";
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/site/PageShell";
@@ -5,9 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { api } from "@/lib/api";
 
 export const Route = createFileRoute("/signup")({
-  head: () => ({
-    meta: [{ title: "Sign Up — Morfyx Studio" }],
-  }),
+  head: () => privatePageSeo("Sign Up — Morfyx Studio"),
   component: SignupPage,
 });
 

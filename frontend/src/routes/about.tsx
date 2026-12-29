@@ -1,17 +1,16 @@
+import { pageSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/site/PageShell";
 import { WhyUs } from "@/components/site/WhyUs";
 import { Testimonials } from "@/components/site/Testimonials";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Morfyx Studio" },
-      { name: "description", content: "Morfyx Studio is an online store in India for anime figures, lamps and custom pieces." },
-      { property: "og:title", content: "About — Morfyx Studio" },
-      { property: "og:description", content: "Anime figures, lamps and custom pieces." },
-    ],
-  }),
+  head: () =>
+    pageSeo({
+      title: "About — Morfyx Studio",
+      description: "Morfyx Studio is an online store in Lucknow, India, for figures, lamps and custom pieces.",
+      path: "/about",
+    }),
   component: AboutPage,
 });
 

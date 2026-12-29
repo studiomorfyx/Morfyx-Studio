@@ -14,6 +14,8 @@ export type User = {
 type AuthContextValue = {
     user: User | null;
     isAuthenticated: boolean;
+    /** False until the saved login has been read from the browser. */
+    ready: boolean;
     login: (user: User, accessToken?: string) => void;
     logout: () => void;
 };
@@ -24,7 +26,7 @@ export const ACCESS_TOKEN_KEY = "morfyx_access_token";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
-    const [mounted, setMounted] = useState(false);
+    const [ready, setReady] = useState(false);
 
     // Load user from localStorage on mount
     useEffect(() => {
@@ -41,7 +43,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 localStorage.removeItem(STORAGE_KEY);
             }
         }
-        setMounted(true);
+        setReady(true);
     }, []);
 
     const login = (nextUser: User, accessToken?: string) => {
@@ -66,11 +68,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
 
     const value = useMemo(
-        () => ({ user, isAuthenticated: !!user, login, logout }),
-        [user],
+        () => ({ user, isAuthenticated: !!user, login, logout, ready }),
+        [user, ready],
     );
-
-    if (!mounted) return null; // Prevent hydration mismatch
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

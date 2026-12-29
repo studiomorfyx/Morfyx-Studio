@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageShell, PageHero } from "@/components/site/PageShell";
@@ -5,14 +6,12 @@ import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — Morfyx Studio" },
-      { name: "description", content: "Get in touch with the Morfyx Studio team in India." },
-      { property: "og:title", content: "Contact — Morfyx Studio" },
-      { property: "og:description", content: "Get in touch with our collector concierge." },
-    ],
-  }),
+  head: () =>
+    pageSeo({
+      title: "Contact — Morfyx Studio, Lucknow",
+      description: "Contact Morfyx Studio in Lucknow by WhatsApp, email or the contact form.",
+      path: "/contact",
+    }),
   component: ContactPage,
 });
 

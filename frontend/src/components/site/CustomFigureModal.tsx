@@ -24,7 +24,7 @@ function Modal({ onClose }: { onClose: () => void }) {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = `*Custom Figure Enquiry — Morfyx Studio*\n\n*Name:* ${form.name}\n*Anime Character:* ${form.character}\n*Budget:* ${form.budget}\n*Description:* ${form.description}${fileName ? `\n*Reference Image:* ${fileName} (will share next)` : ""}`;
+    const msg = `*Custom Figure Enquiry — Morfyx Studio*\n\n*Name:* ${form.name}\n*Figure of:* ${form.character}\n*Budget:* ${form.budget}\n*Description:* ${form.description}${fileName ? `\n*Reference Image:* ${fileName} (will share next)` : ""}`;
     window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
     onClose();
   };

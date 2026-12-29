@@ -1,17 +1,16 @@
+import { pageSeo } from "@/lib/seo";
 import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/site/PageShell";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/returns")({
-  head: () => ({
-    meta: [
-      { title: "Returns & Cancellations — Morfyx Studio" },
-      { name: "description", content: "How replacements, cancellations and refunds work at Morfyx Studio." },
-      { property: "og:title", content: "Returns & Cancellations — Morfyx Studio" },
-      { property: "og:description", content: "How replacements, cancellations and refunds work at Morfyx Studio." },
-    ],
-  }),
+  head: () =>
+    pageSeo({
+      title: "Returns & Cancellations — Morfyx Studio",
+      description: "How replacements, cancellations and refunds work at Morfyx Studio.",
+      path: "/returns",
+    }),
   component: ReturnsPage,
 });
 

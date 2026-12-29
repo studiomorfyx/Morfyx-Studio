@@ -44,6 +44,10 @@ function contentTypeForExt(ext) {
             return 'application/json; charset=utf-8';
         case '.wasm':
             return 'application/wasm';
+        case '.txt':
+            return 'text/plain; charset=utf-8';
+        case '.xml':
+            return 'application/xml; charset=utf-8';
         case '.html':
             return 'text/html; charset=utf-8';
         case '.map':

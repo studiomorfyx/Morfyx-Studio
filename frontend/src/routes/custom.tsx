@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/seo";
 import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/site/PageShell";
@@ -5,14 +6,12 @@ import { useCustomFigureModal } from "@/components/site/CustomFigureModal";
 import { Wand2, Brush, Box, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/custom")({
-  head: () => ({
-    meta: [
-      { title: "Custom Figures — Morfyx Studio" },
-      { name: "description", content: "Turn your photo, your pet or your own character into a figure." },
-      { property: "og:title", content: "Custom Figures — Morfyx Studio" },
-      { property: "og:description", content: "Turn your photo, your pet or your own character into a figure." },
-    ],
-  }),
+  head: () =>
+    pageSeo({
+      title: "Custom Figures from Your Photo or Design — Morfyx Studio",
+      description: "Turn your photo, your pet or your own character into a figure. Tell us your idea on WhatsApp and we will share the price. Shipping across India.",
+      path: "/custom",
+    }),
   component: CustomPage,
 });
 

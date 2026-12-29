@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
@@ -15,14 +16,12 @@ import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { useState } from "react";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Morfyx Studio — Anime Figures & Custom Collectibles" },
-      { name: "description", content: "Anime figures, lamps and custom pieces with free shipping across India. Partial COD available." },
-      { property: "og:title", content: "Morfyx Studio — Anime Figures" },
-      { property: "og:description", content: "Anime figures, lamps and custom pieces with free shipping across India." },
-    ],
-  }),
+  head: () =>
+    pageSeo({
+      title: "Morfyx Studio — Anime Figures & Custom Collectibles",
+      description: "Anime figures, lamps and custom pieces with free shipping across India. Partial COD available.",
+      path: "/",
+    }),
   component: Index,
 });
 

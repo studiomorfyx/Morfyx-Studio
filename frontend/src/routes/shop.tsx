@@ -1,16 +1,15 @@
+import { pageSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/site/PageShell";
 import { ProductsSection } from "@/components/site/ProductsSection";
 
 export const Route = createFileRoute("/shop")({
-  head: () => ({
-    meta: [
-      { title: "Shop Anime Figures — Morfyx Studio" },
-      { name: "description", content: "Browse anime figures and lamps with free shipping across India." },
-      { property: "og:title", content: "Shop — Morfyx Studio" },
-      { property: "og:description", content: "Browse anime figures and lamps with free shipping across India." },
-    ],
-  }),
+  head: () =>
+    pageSeo({
+      title: "Shop — Morfyx Studio",
+      description: "Browse figures and lamps with free shipping across India.",
+      path: "/shop",
+    }),
   component: ShopPage,
 });
 

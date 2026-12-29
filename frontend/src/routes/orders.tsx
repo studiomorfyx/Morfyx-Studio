@@ -1,3 +1,5 @@
+import { privatePageSeo } from "@/lib/seo";
+import { RequireReady } from "@/components/site/RequireReady";
 import { useCallback, useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/site/PageShell";
@@ -7,10 +9,12 @@ import { toast } from "sonner";
 import { ReviewDialog, type MyReview } from "@/components/site/ReviewDialog";
 
 export const Route = createFileRoute("/orders")({
-  head: () => ({
-    meta: [{ title: "My Orders — Morfyx Studio" }],
-  }),
-  component: OrdersPage,
+  head: () => privatePageSeo("My Orders — Morfyx Studio"),
+  component: () => (
+    <RequireReady>
+      <OrdersPage />
+    </RequireReady>
+  ),
 });
 
 interface Order {
