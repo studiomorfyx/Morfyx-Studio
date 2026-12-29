@@ -145,7 +145,7 @@ export function Collections({
       }));
     }
 
-    const items = source.map((category) => {
+    return source.map((category) => {
       const name = category.name;
       const normalized = normalizeCategory(name);
 
@@ -157,9 +157,6 @@ export function Collections({
         description: category.description,
       };
     });
-
-    // Hide empty categories, but keep them all while the products are still loading.
-    return productCounts.size > 0 ? items.filter((item) => item.count > 0) : items;
   }, [categories, productCounts]);
 
   return (
