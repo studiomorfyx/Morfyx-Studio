@@ -3,7 +3,7 @@ import { api } from "@/lib/api";
 
 const defaultOffers = [
     "Free shipping on all orders",
-    "Pay 30% now, rest on delivery",
+    "Partial COD available",
 ];
 
 export function OffersStrip() {

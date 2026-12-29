@@ -23,7 +23,7 @@ function AboutPage() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 prose prose-invert">
           <p className="text-lg text-muted-foreground leading-relaxed">
             We bring together figures, lamps and display pieces from the stories you love, and deliver them free anywhere in India.
-            You pay 30% to book and the rest when the parcel reaches you.
+            Partial COD is available, so you pay a part to book and the rest when the parcel reaches you.
           </p>
           <p className="text-lg text-muted-foreground leading-relaxed mt-6">
             Want something nobody else has? Tell us about your custom figure, whether it is you, your pet or a character of your own.

@@ -2,8 +2,7 @@ import { Star } from "lucide-react";
 
 const items = [
   "Free Shipping Across India",
-  "30% Advance",
-  "Rest on Delivery",
+  "Partial COD Available",
   "Delivery in 4-6 Days",
   "Damaged? We Replace It",
   "Custom Figures",

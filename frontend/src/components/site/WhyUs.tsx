@@ -4,7 +4,7 @@ import { SectionHead } from "./Collections";
 
 const items = [
   { icon: Truck, t: "Free Shipping", d: "Free delivery anywhere in India, usually in 4-6 days." },
-  { icon: Wallet, t: "Pay 30% Now", d: "Book with a 30% advance and pay the rest in cash on delivery." },
+  { icon: Wallet, t: "Partial COD Available", d: "Pay a small part online to book, and the rest in cash on delivery." },
   { icon: RefreshCw, t: "Damaged? We Replace It", d: "Send us your unboxing video within 24 hours of delivery." },
   { icon: Undo2, t: "Change Your Mind", d: "Cancel before dispatch and get your full advance back." },
   { icon: ShieldCheck, t: "Secure Payments", d: "Pay by UPI, card or net banking through Razorpay." },

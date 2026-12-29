@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Morfyx Studio — Anime Figures & Custom Collectibles" },
-      { name: "description", content: "Anime figures, lamps and custom pieces with free shipping across India. Pay 30% now and the rest on delivery." },
+      { name: "description", content: "Anime figures, lamps and custom pieces with free shipping across India. Partial COD available." },
       { property: "og:title", content: "Morfyx Studio — Anime Figures" },
       { property: "og:description", content: "Anime figures, lamps and custom pieces with free shipping across India." },
     ],

@@ -531,7 +531,7 @@ function CheckoutPage() {
                                         <span className="font-bold text-blue-400">₹{codAmount.toFixed(2)}</span>
                                     </div>
                                     <div className="mt-2 p-2 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
-                                        <p className="text-xs text-yellow-600/80">💡 30% advance</p>
+                                        <p className="text-xs text-yellow-600/80">💡 Partial COD available</p>
                                     </div>
                                 </div>
                             </div>

@@ -42,7 +42,7 @@ export function Hero() {
             className="mt-6 text-lg text-muted-foreground max-w-xl"
           >
             Figures and lamps that light up your shelf, delivered to your door
-            anywhere in India. Pay 30% now and the rest on delivery.
+            anywhere in India. Partial COD available.
           </motion.p>
 
           <motion.div
@@ -76,7 +76,7 @@ export function Hero() {
             {[
               { v: "Free", l: "Shipping" },
               { v: "4-6", l: "Days to deliver" },
-              { v: "30%", l: "Advance only" },
+              { v: "Partial", l: "COD available" },
             ].map((s) => (
               <div key={s.l}>
                 <div className="font-display text-3xl font-bold text-gradient-neon">{s.v}</div>
