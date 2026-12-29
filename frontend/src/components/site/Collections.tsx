@@ -232,7 +232,7 @@ export function Collections({
                   Custom <span className="text-gradient-neon">Figures</span>
                 </h3>
                 <p className="text-sm text-muted-foreground mt-3 max-w-md mx-auto">
-                  You, your pet, or a character you created. Send us your photos and we will share the price on WhatsApp.
+                  You, your pet, or a character you created. Starting at ₹499. Send us your photos on WhatsApp.
                 </p>
                 <span className="inline-flex items-center gap-2 mt-5 rounded-full bg-[image:var(--gradient-button)] px-5 py-2.5 text-sm font-semibold text-primary-foreground glow-pink group-hover:scale-105 transition">
                   Request Custom Figure <ArrowUpRight className="h-4 w-4" />
